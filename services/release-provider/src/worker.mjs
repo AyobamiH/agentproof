@@ -1,5 +1,5 @@
 import { recoveryPolicy, validateRecoveryGrant, validateRecordedRecoveryGrant } from "./recovery.mjs";
-import { observeReadbackRecovery, signReadbackRecovery, readbackFailure } from "./readback-recovery.mjs";
+import { observeReadbackRecovery, signReadbackRecovery, readRecoveryReceipt, readbackFailure } from "./readback-recovery.mjs";
 import { digest, stableJson } from "../../../dist/hash.js";
 import { validateReleaseObservation } from "../../../dist/release-v1-contract.js";
 import { authenticate, githubToken, demand, ReleaseRefusal, PublicReadbackRefusal } from "./identity.mjs";
@@ -226,6 +226,10 @@ export class ReleaseReceiptLedger {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; this.storage = ctx.storage; }
   async fetch(request) {
     try {
+      if (new URL(request.url).pathname === "/internal/readback-recovery-receipt") {
+        try { return reply(readRecoveryReceipt(this.storage, this.env, await request.json())); }
+        catch (error) { const refused = readbackFailure(error); return reply(refused, refused.status); }
+      }
       if (new URL(request.url).pathname === "/internal/readback-recovery-sign") {
         try { return reply(await signReadbackRecovery(this.storage, this.env, await request.json())); }
         catch (error) { const refused = readbackFailure(error); return reply(refused, refused.status); }

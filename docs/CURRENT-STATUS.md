@@ -1,5 +1,17 @@
 # Current status
 
+## Private receipt reconciliation candidate (26 December 2026)
+
+AgentProof PR #24 adds a private read-only receipt lookup for DoneState PR #201.
+If signing succeeds but its response is lost, DoneState can retrieve the existing
+receipt against the original request and completion. The controlled three-service
+fixture exercised a transient provider outage and a lost signer response across
+restarts. It recorded one signing call, one receipt lookup and zero additional
+publication requests. No live receipt or independent production verdict follows
+from that fixture. Preserve release 416342082 and its original execution fence.
+The release-provider development dependency on Wrangler is pinned to 4.177.0
+to clear the dependency audit without changing service activation settings.
+
 ## Current release recovery checkpoint — 20 October 2026
 
 The last retained live evidence is one publication of disposable release `416342082` by run [39124373253](https://github.com/AyobamiH/agentproof-release-canary/actions/runs/39124373253) at `2026-10-18T11:43:37Z`. Receipt readback failed; attempts 2 and 3 made zero publication requests. Original completion freshness expired at `2026-10-18T11:53:38.649Z`. No release receipt, independent OpsTruth release decision or DoneState terminal VERIFIED is established. The 18 October checkpoint records all four temporary services disabled with the same keys and namespaces; it is historical closure evidence, not a new health observation.

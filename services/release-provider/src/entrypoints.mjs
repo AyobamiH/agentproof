@@ -7,5 +7,6 @@ export { ReleaseFence, ReleaseReceiptLedger } from "./worker.mjs";
 export class ReleaseRecovery extends WorkerEntrypoint {
   observe(input) { return recoveryRpc(this.env, "observe", input); }
   sign(input) { return recoveryRpc(this.env, "sign", input); }
+  readReceipt(input) { return recoveryRpc(this.env, "receipt", input); }
 }
 export default worker;

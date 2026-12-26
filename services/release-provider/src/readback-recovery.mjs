@@ -152,6 +152,19 @@ export async function signReadbackRecovery(storage, env, input) {
   return { state: "signed", receipt: saved.receipt };
 }
 
+// Lookup cannot sign, issue fresh authority, call GitHub, or change the ledger.
+export function readRecoveryReceipt(storage, env, input) {
+  demand(env.ROLE === "signing", "readback_role_rejected");
+  exactKeys(input, ["request", "completion"], "readback_receipt_shape");
+  historicalRequest(input.request, env);
+  historicalCompletion(input.completion, input.request, env);
+  const semantic = digest({ requestDigest: digest(input.request), completion: digest(input.completion) });
+  const existing = storage.kv.get("receipt");
+  if (!existing) return { state: "absent", receipt: null };
+  demand(existing.semantic === semantic, "receipt_target_already_bound", 409);
+  return { state: "signed", receipt: existing.receipt };
+}
+
 export function readbackFailure(error) {
   return { state: "BLOCKED", signed: false,
     reasonCode: error instanceof ReleaseRefusal ? error.code :
@@ -166,7 +179,7 @@ export async function recoveryRpc(env, operation, input) {
     strictBody(JSON.stringify(input));
     const { subject } = readbackConfiguration(env);
     demand((operation === "observe" && env.ROLE === "approval") ||
-      (operation === "sign" && env.ROLE === "signing"), "readback_role_rejected");
+      (["sign", "receipt"].includes(operation) && env.ROLE === "signing"), "readback_role_rejected");
     const namespace = operation === "observe" ? env.RELEASE_LEDGER : env.RECEIPT_LEDGER;
     const stub = namespace.get(namespace.idFromName(targetScope(subject)));
     const request = new Request("https://fence.internal/internal/readback-recovery-" + operation, {

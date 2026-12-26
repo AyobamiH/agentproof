@@ -173,7 +173,7 @@ test("transport refusal retains bounded diagnostics and reentry preserves the or
 test("public routes never forward the private capability and disabled recovery refuses without IO", async t => {
   const f = fixture(t);
   for (const e of [f.a, f.s]) {
-    for (const path of ["/internal/readback-recovery-observe", "/internal/readback-recovery-sign"]) {
+    for (const path of ["/internal/readback-recovery-observe", "/internal/readback-recovery-sign", "/internal/readback-recovery-receipt"]) {
       const response = await handle(new Request("https://service.invalid" + path,
         { method: "POST", body: JSON.stringify(f.input) }), e,
       () => { throw Error("private route reached public authenticator"); });
@@ -279,4 +279,53 @@ test("internal transport and undecodable responses retry while evidence refusals
   assert.equal(f.calls.length, 0); assert.deepEqual(f.aStorage.kv.get("release"), f.record);
   assert.equal(f.aStorage.kv.get("readbackRecovery"), undefined);
   assert.equal(f.sStorage.kv.get("receipt"), undefined);
+});
+
+
+test("private receipt reconciliation reads an exact persisted identity without signing or provider IO", async t => {
+  const f = fixture(t), input = { request: f.request, completion: f.record.completion };
+  assert.deepEqual(await recoveryRpc(f.s, "receipt", input), { state: "absent", receipt: null });
+  assert.equal(f.calls.length, 0); assert.equal(f.sStorage.kv.get("receipt"), undefined);
+  const observed = await recoveryRpc(f.a, "observe", f.input);
+  const signed = await recoveryRpc(f.s, "sign", { ...input, observation: observed.observation });
+  const saved = structuredClone(f.sStorage.kv.get("receipt")), count = f.calls.length;
+  t.mock.method(Date, "now", () => f.now + 600000);
+  delete f.s.SIGNING_PRIVATE_KEY_PEM;
+  t.mock.method(f.sStorage.kv, "put", () => assert.fail("receipt lookup must not write"));
+  assert.deepEqual(await recoveryRpc(f.s, "receipt", input), signed);
+  assert.equal(f.calls.length, count); assert.deepEqual(f.sStorage.kv.get("receipt"), saved);
+  const denied = await recoveryRpc(f.a, "receipt", input);
+  assert.equal(denied.reasonCode, "readback_role_rejected");
+  for (const changed of [{ ...input, request: { ...f.request, transactionId: randomUUID() } },
+    { ...input, completion: { ...f.record.completion, verifiedAt: new Date().toISOString() } },
+    { ...input, observation: observed.observation }]) {
+    assert.equal((await recoveryRpc(f.s, "receipt", changed)).state, "BLOCKED");
+  }
+  f.s.READBACK_RECOVERY_ENABLED = "false";
+  assert.equal((await recoveryRpc(f.s, "receipt", input)).reasonCode, "readback_recovery_disabled");
+  assert.equal(f.calls.length, count);
+});
+
+test("receipt lookup refuses a ledger bound to a different semantic", async t => {
+  const f = fixture(t);
+  f.sStorage.kv.put("receipt", { semantic: "f".repeat(64), receipt: {} });
+  const result = await recoveryRpc(f.s, "receipt", { request: f.request, completion: f.record.completion });
+  assert.equal(result.reasonCode, "receipt_target_already_bound");
+  assert.equal(f.calls.length, 0);
+});
+
+test("receipt lookup distinguishes an unavailable ledger from a confirmed absence", async t => {
+  const f = fixture(t), input = { request: f.request, completion: f.record.completion };
+  const ledger = f.s.RECEIPT_LEDGER;
+  for (const fetch of [async () => { throw Error("interrupted"); }, async () => new Response("truncated")]) {
+    f.s.RECEIPT_LEDGER = { idFromName: name => name, get: () => ({ fetch }) };
+    const result = await recoveryRpc(f.s, "receipt", input);
+    assert.equal(result.state, "BLOCKED");
+    assert.equal(result.reasonCode, "readback_provider_unavailable");
+    assert.equal(result.status, 503);
+  }
+  f.s.RECEIPT_LEDGER = ledger;
+  assert.deepEqual(await recoveryRpc(f.s, "receipt", input), { state: "absent", receipt: null });
+  assert.equal(f.sStorage.kv.get("receipt"), undefined);
+  assert.equal(f.calls.length, 0);
 });

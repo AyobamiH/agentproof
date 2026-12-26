@@ -10,7 +10,7 @@ Implementation and live acceptance are separate states, tracked in DoneState's
 [`AGENTPROOF-001` ledger](https://github.com/AyobamiH/donestate/blob/main/governance/project-ledger.json).
 
 The private `ReleaseRecovery` service entrypoint offers `observe` on the
-approval Worker and `sign` on the receipt Worker. These methods recover
+approval Worker and `sign` and `readReceipt` on the receipt Worker. These methods recover
 post-publication evidence for an already-verified, exactly pinned predecessor.
 They cannot prepare, activate or execute a publication. The public HTTP routes
 retain GitHub OIDC authentication, and `ENABLED=false` can remain in place while
@@ -30,6 +30,14 @@ observations and completion signature. Its idempotency identity is still the
 original request plus completion: refreshing the sidecar cannot create a second
 receipt. Historical evidence can retrieve an existing receipt; first issuance
 through the public route retains the original ten-minute policy.
+
+After a signing timeout or interruption, use the receipt Worker's private
+`readReceipt({ request, completion })` binding. It checks the original signed
+inputs and target before looking up the immutable receipt. It performs no
+external requests, writes or signing. An absent receipt means only that no
+record was visible at lookup time. A pending signing call may still commit.
+Repeat only the lookup within the recovery budget. A mismatched record blocks
+recovery. Transport failures must never be interpreted as absence.
 
 DoneState owns persisted retry stages, leases, alarms, budget and settlement.
 Missing original completion, changed authority or changed release content blocks
