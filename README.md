@@ -6,6 +6,12 @@ The `0.1.0-rc.6` prerelease protects one action: `agentproof.repository_patch.v1
 
 Start with [Project direction](docs/PROJECT-DIRECTION.md). Security decisions live in [SECURITY.md](SECURITY.md), the trust roles in [Trust model](docs/TRUST-MODEL.md), and evidence-led priorities in the [Roadmap](docs/ROADMAP.md). The npm prerelease procedure and human 2FA publication boundary are documented in [npm release procedure](docs/NPM-RELEASE.md).
 
+## Evidence-led technical discussion
+
+The [17-check hosted production canary case study](https://aiworkaccountability.com/writing/what-seventeen-production-checks-proved-for-agentproof/) records the exact repository-patch workload, the rejected OIDC identity, successful signed-receipt/compensation checks, and limitations. It does **not** claim general merge/deploy/release authority or independent adoption.
+
+For critical review of when a signed execution record becomes independently observable proof of an external effect, see [Proof & State Discussion #44](https://github.com/AyobamiH/proof-and-state/discussions/44). This is an open request for counterexamples and simpler alternatives, not a decision to combine separate products or expand AgentProof's security scope.
+
 ## Requirements
 
 - Node.js 22.5 or newer
@@ -206,6 +212,10 @@ Five roles remain distinct: proposer, approval authority, executor, receipt sign
 ## Development warning
 
 The included development authority is for local testing only. Its approvals are marked `development` and fail closed for transactions requiring production authority. RC6 does not provide a production KMS/HSM signer, OS sandbox, hosted authority, or service activation.
+
+## Reproduce the lost-acknowledgement boundary (research only)
+
+The [eight-case, credential-free release-uncertainty reproduction](docs/research/repro-outcome-uncertainty/README.md) reuses the existing source-only `agentproof.release.v1` fixture tests. It demonstrates one-attempt safety, honest unknown states, exact-source pinning and the difference between a signed statement and an independently verified external effect. Read the [standards-first comparison](docs/research/repro-outcome-uncertainty/standards-comparison.md) and [unresolved acceptance gates](docs/research/repro-outcome-uncertainty/acceptance-and-open-questions.md) before treating this research as a product claim. No live release is re-published.
 
 ## Licence
 
