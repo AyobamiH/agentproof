@@ -9,7 +9,7 @@ RC6 protects one action, `agentproof.repository_patch.v1`: an exact allowlisted 
 - Published version: `0.1.0-rc.6`; pin it explicitly. Registry observation on 29 December 2026 found `next=0.1.0-rc.6` and `latest=0.1.0-rc.5`.
 - Recorded release source: `a0ee17a70d05bc3c339c0c15be6bb38b4517771a`.
 - Recorded tarball SHA-256: `f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca`.
-- ESM, Git and a local filesystem. The shell example uses POSIX commands; its fresh execution evidence is Linux on WSL2. This run does not establish native Windows or macOS acceptance.
+- ESM, Git and a local filesystem. The shell example uses POSIX commands and was exercised on Linux/WSL2. The separate [PowerShell guide](NATIVE-WINDOWS.md) covers the unchanged public SDK on native Windows. A fresh public RC6 macOS consumer is not established.
 - Use a maintained Node 24 release. The public package's plain CLI help and SDK import fail on Node 22.5.0 because `node:sqlite` is unavailable without the experimental flag. Node 22.13.0 passed both probes and the full SDK lifecycle; Node 24.22.2 passed the full CLI and SDK examples. The prerequisite probe below catches an unavailable SQLite module before transaction creation.
 
 The public tarball was retrieved and matched the recorded SHA-256 during the 29 December 2026 engineering run. Maintainers can reproduce distribution checks with the existing [acceptance runner](README.md#engineering-acceptance). The immutable tarball contains older publication-stage documentation and declares Node `>=22.5.0`; the observed flag-free failure narrows that advertised runtime claim. This guide consumes the same RC6 bytes without republishing them.
@@ -322,6 +322,8 @@ On 29 December 2026, the exact public RC6 bytes completed this CLI journey on Li
 
 These are warm-machine automated measurements under maintainer control. They exclude human reading and review time, and the SDK timing excludes installation. The operator supplied engineering assistance and understood the trust model. These observations contribute **zero** independent installations to the ten-participant adoption milestone.
 
+A separate native Windows x64 run passed the full CLI and the unchanged SDK example on Node 24.9.0 with Git 2.51.0.windows.1. The CLI first trusted receipt arrived after 14.826 seconds from harness start; the SDK took 2.235 seconds after installation. The 38 command records and fresh restored-repository readback are retained in the [Windows acceptance evidence](../evidence/native-windows-public-consumer-20261229.json). These remain automated engineering measurements, not independent adoption.
+
 ## Preserve and share evidence accurately
 
 The example output contains development private keys, SQLite state and signed receipts with local repository paths. Keep that directory private. Review any artifact before sharing.
@@ -331,4 +333,3 @@ Never redact a signed receipt in place and then present it as the same verifiabl
 Record actual setup time, assistance, unclear terms and failed steps. The example's automated report measures engineering behaviour only. Genuine unfamiliar, independent participants may submit their own sanitised observation through the [public intake](https://github.com/AyobamiH/agentproof/issues/new?template=adoption.yml). A maintainer must corroborate independence, evidence and duplicate records before counting them.
 
 Engineering acceptance, external adoption and marketing publication remain distinct. The existing Portfolio GTM owner can use verified demonstrations and bounded claims from the acceptance record; recruitment or publication follows its existing authority.
-

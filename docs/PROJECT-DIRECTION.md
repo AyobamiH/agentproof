@@ -17,7 +17,9 @@ credit. The measured runtime and concurrency limitations are recorded in
 
 The bounded hosted repository-patch canary passed 17/17 checks at source
 `74c12b4e42c8109d34e4764fa0e4864513cab4a9`. Its original receipt and compensation
-successor were freshly verified offline using the public RC6 SDK on 29 December.
+successor were freshly verified offline using the public RC6 SDK on 29 December;
+a separate connected OpsTruth receipt-verification interface also trusted both
+under the independently selected historical signer pin.
 That establishes the historical signed evidence under the selected trust policy,
 not general provider readiness or current deployment health.
 
@@ -43,9 +45,9 @@ Release-service work is outside RC6's public CLI/SDK.
 
 ## Now and next
 
-The public RC6 distribution is complete and remains immutable. Finish protected
-integration of the demonstrated Node engine and SQLite initialisation corrections,
-validate an exact successor candidate and retain human npm publication approval.
+The public RC6 distribution is complete and remains immutable. The demonstrated Node engine and SQLite initialisation corrections merged through
+protected PR #32 at `ee6e46e7270e0052bd0b061092b6bfb336c61665`.
+Validate the exact successor candidate and retain human npm publication approval.
 The corrective source/docs branch can keep the RC6 version while being clearly
 labelled unpublished; it must not overwrite or republish RC6.
 

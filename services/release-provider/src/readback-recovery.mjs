@@ -5,7 +5,8 @@ import { exactKeys, releaseTime, validateReleaseApproval, validateReleaseObserva
   from "../../../dist/release-v1-contract.js";
 import { demand, PublicReadbackRefusal, ReleaseRefusal } from "./identity.mjs";
 import { readTarget, seedFromRequest, validateBoundSeed, policy, privateKey,
-  validateCompletion, publicReleaseReadback, verifiedReceipt, strictBody, targetScope }
+  validateCompletion, publicReleaseReadback, verifiedReceipt, strictBody, targetScope,
+  RecoveryReadCredentialsUnavailable }
   from "./policy.mjs";
 import { recoveryPolicy, validatePersistedRecoveryAuthority } from "./recovery.mjs";
 
@@ -100,8 +101,8 @@ function existingExecution(storage, env, input) {
 export async function observeReadbackRecovery(storage, env, input) {
   demand(env.ROLE === "approval", "readback_role_rejected");
   const prior = existingExecution(storage, env, input);
-  // Deliberately no publisher/provider object, credential, PATCH or activation.
-  const after = await publicReleaseReadback(prior.subject);
+  // Deliberately no publisher/provider object, publisher credential, PATCH or activation.
+  const after = await publicReleaseReadback(prior.subject, env);
   validateReleaseObservation(after, prior.subject, true);
   demand(stableJson(after) === stableJson(prior.record.completion.after), "readback_observation_changed");
   return storage.transactionSync(() => {
@@ -138,7 +139,19 @@ export async function signReadbackRecovery(storage, env, input) {
     demand(existing.semantic === semantic, "receipt_target_already_bound", 409);
     return { state: "signed", receipt: existing.receipt };
   }
-  const receipt = await verifiedReceipt({ request, completion, env, recoveryObservation: observation });
+  let receipt;
+  try {
+    receipt = await verifiedReceipt({ request, completion, env, recoveryObservation: observation });
+  } catch (error) {
+    // These concrete errors arise only in GET readback before signing or
+    // persistence. An RPC/fetch exception or untyped failure proves no such fact.
+    if (!(error instanceof RecoveryReadCredentialsUnavailable || error instanceof PublicReadbackRefusal)) throw error;
+    return { ...readbackFailure(error), signingEffect: {
+      schema: "agentproof.release-signing-not-started.v1", state: "NOT_STARTED",
+      requestDigest: digest(request), completionDigest: digest(completion),
+      observationDigest: digest(observation),
+    } };
+  }
   const saved = storage.transactionSync(() => {
     const current = storage.kv.get("receipt");
     if (current) {

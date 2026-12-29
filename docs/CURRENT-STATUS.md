@@ -2,60 +2,64 @@
 
 ## Production acceptance closeout — 29 December 2026
 
-This dated synopsis supersedes earlier pending-publication, pending-merge and
-future-provider statements below. Historical checkpoints, signed evidence and
-release identities remain intact. Detailed source identities, test observations,
-PR dispositions and unresolved operational fields are in the
-[29 December engineering reconciliation](evidence/engineering-closeout-20261229.md).
+This synopsis supersedes historical pending-publication, pending-merge and
+future-provider statements below. Preserve every historical checkpoint, signed
+receipt and release identity. See the [engineering reconciliation](evidence/engineering-closeout-20261229.md)
+and [subsequent acceptance update](evidence/production-acceptance-update-20261229.md).
 
 Published `@oneclicksystems/agentproof@0.1.0-rc.6` remains immutable at source
-`a0ee17a70d05bc3c339c0c15be6bb38b4517771a`. Fresh registry retrieval matched the
-recorded SHA-256 and SHA-512; `next` resolves to RC6 and `latest` to RC5.
-The engineering baseline is separate: main
-`0824836cb1774be9568246735cbb0473608134f1` includes AgentProof PRs #23 and #24,
-merged on 26 December. DoneState PR #201 also merged on 26 December. These changes
-are not inside the published RC6 tarball.
+`a0ee17a70d05bc3c339c0c15be6bb38b4517771a`. Fresh registry retrieval matched
+the recorded SHA-256 and SHA-512; `next` resolves to RC6 and `latest` to RC5.
+The corrected source is separate: [PR #32](https://github.com/AyobamiH/agentproof/pull/32)
+merged through all four required checks at
+`ee6e46e7270e0052bd0b061092b6bfb336c61665`. This includes the earlier
+26 December AgentProof #23/#24 recovery integration. DoneState #201 is also merged.
+These changes are not inside the published RC6 tarball.
 
 | Acceptance decision | Evidence and present disposition |
 | --- | --- |
-| A. Public package | The pinned public package passed 23/23 clean-consumer acceptance checks. The complete CLI journey passed on Linux/WSL2 with Node 24.22.2, and the installed SDK passed 12/12 on both Node 22.13.0 and 24.22.2. Qualify runtime claims and the known contention defect below. |
-| B. Repository patch | Authorised execution, independent file/receipt checks, retry, process-kill/restart recovery and authenticated compensation passed in isolated consumer fixtures. A concurrency availability defect was reproduced in public RC6; its focused source correction passed regression and candidate-consumer checks and still requires protected integration and a separately approved successor release. |
-| C. Hosted production | The original bounded canary passed 17/17 at source `74c12b4e42c8109d34e4764fa0e4864513cab4a9`. Fresh offline verification on 29 December trusted its unchanged original and compensation receipts. Current provider configuration/source-pin revalidation is pending; historical signatures do not establish current deployment health. |
-| D. Cross-product release recovery | PENDING live disposition. Release `416342082` already exists. New isolated three-service and persisted Workers-runtime recovery checks passed with zero additional publication requests. Record the actual AgentProof receipt, independent OpsTruth decision and DoneState terminal state in the dated reconciliation before closing this decision. |
-| E. Independent adoption | 0 qualifying independently evidenced installations out of 10. Automated engineering runs receive zero adoption credit; an absence of qualifying records does not establish that there are no unreported users. |
-| F. Stable release readiness | Not ready for stable promotion. Preserve prerelease status while known release corrections, operational acceptance and the independent-adoption milestone remain outstanding. |
+| A. Public package | The pinned package passed 23/23 clean-consumer checks. The complete CLI journey passed on Linux/WSL2 Node 24.22.2 and native Windows Node 24.9.0. The SDK passed 12/12 on Linux Node 22.13.0/24.22.2 and Windows Node 24.9.0. Runtime and contention qualifications remain below. |
+| B. Repository patch | Authorised execution, independent file/receipt checks, retry, process-kill/restart recovery and compensation passed in isolated consumers. PR #32's focused SQLite correction is merged and regression-tested; public RC6 still contains the reproduced contention defect. A separately approved successor remains necessary to distribute the correction. |
+| C. Hosted production | Historical bounded canary PASS, 17/17 at `74c12b4e42c8109d34e4764fa0e4864513cab4a9`. Fresh public-SDK and separate OpsTruth checks trusted its unchanged receipts. Existing provider health was observed; fresh current-source canary remains blocked by GitHub's observed account billing lock. Historical receipt checks are not current runtime acceptance. |
+| D. Cross-product release recovery | PENDING live disposition. The original release `416342082` remains published once. The accepted private Durable Object recovery is deployed and scheduled against its original identity; the last retained provider read was quota-limited. No new publication request or terminal VERIFIED claim. See the dated update for exact observations. |
+| E. Independent adoption | 0 qualifying independently evidenced installations out of 10. Automated engineering runs receive zero adoption credit. This count does not establish that no unreported users exist. |
+| F. Stable release readiness | HOLD. Preserve prerelease status while corrective distribution, outstanding operational acceptance and independent adoption remain open. |
 
 The demonstrated runtime boundary is Node 22.13+ on the 22.x line or Node 24+.
-The source engine range is corrected to `^22.13.0 || >=24.0.0`; plain Node 22.5.0
-fails to load `node:sqlite`. RC6's published `>=22.5.0` metadata is retained as
-historical distribution evidence. The complete new SDK checks cover Node 22.13.0
-and 24.22.2 on Linux/WSL2. Existing genuine macOS CI covers the source candidate;
-a fresh native Windows Node 24.24.0 consumer passed installation, CLI help and
-public imports, but its full SDK journey stopped because native Git is absent.
-No native Windows transaction or public RC6 macOS consumer acceptance is claimed.
+The merged engine range is `^22.13.0 || >=24.0.0`; plain Node 22.5.0 fails to
+load `node:sqlite`. RC6's published `>=22.5.0` metadata remains immutable.
+Existing genuine macOS CI validates the source candidate; a fresh public RC6
+registry consumer on macOS is not established.
 
-A deterministic exclusive-lock fixture also reproduced RC6's early
-`ERR_SQLITE_ERROR: database is locked`. SQLite's existing 5,000 ms
-`busy_timeout` was configured after WAL/schema work. The candidate moves that
-timeout before initialisation and closes a failed database handle. It preserves
-the schema, durable transaction identity and public interfaces. The public RC6
-reproduction failed after 34 ms without mutation; the corrected candidate waited
-936 ms and completed with a trusted receipt. Focused contention/timeout tests
-passed 2/2 on both supported test runtimes. This correction is not published.
+A separate native Windows acceptance passed 38 commands with their expected exits,
+the complete unchanged SDK example and independent Git/receipt readback.
+See [Windows evidence](evidence/native-windows-public-consumer-20261229.json)
+and the [PowerShell first-use guide](adoption/NATIVE-WINDOWS.md).
+The earlier partial Windows observation, on a machine without native Git,
+remains historical evidence and is superseded only by this separate full run.
 
-The existing four required statuses are `local-ci/linux-node22`,
-`local-ci/linux-node24`, `local-ci/linux-node24-provider` and
-`ci/circleci: genuine-macos-node24`. All passed on the inspected main baseline.
-PR #25's proposed Cloudflare required-CI migration is operationally superseded by
-the established local Linux and genuine macOS gate. Open research PR #27 and
-repository-foundations PR #31 are separate optional work, not production blockers.
-Cloudflare continues to host the existing production service estate.
+Public RC6's deterministic exclusive-lock reproduction failed after 34 ms without
+mutation. SQLite's existing 5,000 ms `busy_timeout` was configured after
+WAL/schema work. PR #32 moves it before initialisation and closes a failed
+database handle without changing the schema, transaction identity or interfaces.
+The corrected candidate waited 936 ms and completed with a trusted receipt.
+Two focused regressions passed on both test runtimes. The correction is merged
+but has not been published to npm.
 
-Use the [published-package first-use guide](adoption/RC6-FIRST-USE.md) and the
-[adoption collection instructions](adoption/README.md). The corrective source/docs
-work keeps package version RC6 until an exact successor release preparation is
-reviewable. Do not republish, restage or reapprove RC6; human npm publication
-approval remains required for a new release.
+All required statuses passed on the exact reviewed PR #32 head
+`4407d4f0114051651170eb180b8db63356d7ed6a`:
+`local-ci/linux-node22`, `local-ci/linux-node24`,
+`local-ci/linux-node24-provider` and `ci/circleci: genuine-macos-node24`.
+PR #25's proposed Cloudflare required-CI migration is operationally superseded
+by the established protected Linux and genuine macOS gate. Research #27 and
+repository foundations #31 remain optional work. Cloudflare hosts the existing
+production services and the accepted durable release recovery.
+
+Use the [published-package guide](adoption/RC6-FIRST-USE.md),
+[Windows guide](adoption/NATIVE-WINDOWS.md) and
+[adoption collection workflow](adoption/README.md). RC7 preparation is an
+unpublished candidate; source and protected-CI compatibility checks do not grant
+npm publication approval. Do not republish RC6 or move its tags.
 
 ## Historical checkpoints
 
@@ -100,7 +104,7 @@ Only `agentproof.repository_patch.v1`: an allowlisted patch against an exact cle
 
 ## Known limitations
 
-The package is ESM-only and requires Git and a local filesystem. Use Node 22.13+ on the 22.x line or Node 24+; the immutable RC6 engine declaration of `>=22.5.0` overstates flag-free support, as corrected in the 29 December synopsis. Linux, macOS, and WSL2 are assumed; native Windows is unvalidated. Published RC6 state/signing are local. The current source adds optional external-provider clients, and a narrowly scoped hosted provider canary. No general-purpose authority, KMS/HSM custody, OS-enforced executor sandbox, hosted coordinator product, or distributed atomic commit is established. Explicit signer pinning is required. Development authority is not production authority.
+The package is ESM-only and requires Git and a local filesystem. Use Node 22.13+ on the 22.x line or Node 24+; the immutable RC6 engine declaration of `>=22.5.0` overstates flag-free support, as corrected in the 29 December synopsis. Linux/WSL2 and native Windows consumer results are recorded above; genuine macOS source CI is separate from a fresh public RC6 registry installation. Published RC6 state/signing are local. The current source adds optional external-provider clients, and a narrowly scoped hosted provider canary. No general-purpose authority, KMS/HSM custody, OS-enforced executor sandbox, hosted coordinator product, or distributed atomic commit is established. Explicit signer pinning is required. Development authority is not production authority.
 
 ## Distribution gate and historical integration baseline
 

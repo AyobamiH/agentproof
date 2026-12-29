@@ -171,18 +171,45 @@ export function releaseSigner(env) {
     signCanonical: async input => sign(null, Buffer.from(input), key),
   };
 }
-async function anonymousGitHubJson(path, endpoint) {
+// This type is raised only before receipt signing, while validating private read credentials.
+export class RecoveryReadCredentialsUnavailable extends ReleaseRefusal {
+  constructor() { super("recovery_read_credentials_unavailable", 503); }
+}
+// Only the historical recovery path passes its Worker environment. Never use a publisher token.
+function recoveryReadHeaders(env, subject) {
+  const token = env?.RECOVERY_GITHUB_READ_TOKEN;
+  const until = env?.RECOVERY_GITHUB_READ_UNTIL;
+  if (token === undefined && until === undefined) return {};
+  demand(env.ENABLED === "false" && env.READBACK_RECOVERY_ENABLED === "true" &&
+    subject?.owner === "AyobamiH" && subject.repository === "agentproof-release-canary" &&
+    subject.repositoryId === 1423718326 && subject.ownerId === 47716486 &&
+    subject.releaseId === 416342082 && subject.tagName === "v0.0.0-rc.2026101801",
+    "recovery_read_configuration_invalid", 409);
+  const cutoff = typeof until === "string" ? Date.parse(until) : NaN;
+  const remaining = cutoff - Date.now();
+  if (!(typeof token === "string" && /^github_pat_[A-Za-z0-9_]{40,200}$/.test(token) &&
+    Number.isFinite(cutoff) && new Date(cutoff).toISOString() === until &&
+    remaining > 0 && remaining <= 86400000)) throw new RecoveryReadCredentialsUnavailable();
+  return { authorization: "Bearer " + token };
+}
+async function publicGitHubJson(path, endpoint, env, subject) {
+  const headers = recoveryReadHeaders(env, subject);
   const signal = AbortSignal.timeout(12_000);
   let response;
   try {
     response = await fetch("https://api.github.com/repos/AyobamiH/agentproof-release-canary" + path, {
       method: "GET", redirect: "manual", cache: "no-store",
-      headers: { accept: "application/vnd.github+json", "user-agent": "agentproof-separate-release-signer/1.0" }, signal,
+      headers: { ...headers, accept: "application/vnd.github+json", "user-agent": "agentproof-separate-release-signer/1.0" }, signal,
     });
   } catch { throw new ReleaseRefusal("public_readback_transport_unavailable", 503); }
   if (!response.ok || response.status !== 200) {
     void response.body?.cancel().catch(() => {});
-    throw new PublicReadbackRefusal(endpoint, response);
+    const unavailable = new PublicReadbackRefusal(endpoint, response);
+    const quota = response.status === 429 || (response.status === 403 &&
+      (unavailable.readback.rateLimitRemaining === 0 || unavailable.readback.retryAfterSeconds !== null));
+    if (headers.authorization && [401,403].includes(response.status) && !quota)
+      throw new RecoveryReadCredentialsUnavailable();
+    throw unavailable;
   }
   demand(response.body, "public_readback_transport_unavailable", 503);
   const reader = response.body.getReader(), chunks = []; let size = 0;
@@ -205,15 +232,15 @@ async function anonymousGitHubJson(path, endpoint) {
   const raw = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
   return strictBody(raw);
 }
-export async function publicReleaseReadback(subject) {
-  const repo = await anonymousGitHubJson("", "repository");
+export async function publicReleaseReadback(subject, env) {
+  const repo = await publicGitHubJson("", "repository", env, subject);
   demand(repo.id === subject.repositoryId && repo.owner?.id === subject.ownerId &&
     repo.name === subject.repository && repo.owner.login === subject.owner &&
     repo.private === false, "public_repo_identity_mismatch", 403);
-  const tag = await anonymousGitHubJson("/git/ref/tags/" + subject.tagName, "tag");
+  const tag = await publicGitHubJson("/git/ref/tags/" + subject.tagName, "tag", env, subject);
   demand(tag.ref === "refs/tags/" + subject.tagName && tag.object?.type === "commit" &&
     tag.object.sha === subject.tagCommit, "public_tag_identity_mismatch", 403);
-  const release = await anonymousGitHubJson("/releases/" + subject.releaseId, "release");
+  const release = await publicGitHubJson("/releases/" + subject.releaseId, "release", env, subject);
   demand(release.id === subject.releaseId && release.tag_name === subject.tagName &&
     Array.isArray(release.assets) && release.assets.length === 2, "public_release_identity_mismatch", 403);
   const pkg = release.assets.find(a => a.id === subject.packageAssetId),
@@ -239,7 +266,7 @@ export async function verifiedReceipt({ request, completion, env, recoveryObserv
   }
   validateCompletion(completion, request, env, { historical: !!recoveryObservation });
   // Independent read-only GitHub API with NO OAuth publisher credential.
-  const now = await publicReleaseReadback(request.subject);
+  const now = await publicReleaseReadback(request.subject, recoveryObservation ? env : undefined);
   validateReleaseObservation(now, request.subject, true);
   demand(stableJson(now) === stableJson(completion.after), "provider_observation_changed");
   if (recoveryObservation) {

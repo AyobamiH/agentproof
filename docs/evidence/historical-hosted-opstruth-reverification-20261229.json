@@ -1,0 +1,71 @@
+{
+  "schema": "agentproof.historical-hosted-independent-receipt-verification.v1",
+  "method": "Connected OpsTruth Verification opstruth_verify_receipt",
+  "source": {
+    "workflowRun": 39124046639,
+    "sourceCommit": "74c12b4e42c8109d34e4764fa0e4864513cab4a9",
+    "artifactId": 12135451397
+  },
+  "trustSource": {
+    "repository": "AyobamiH/agentproof",
+    "revision": "74c12b4e42c8109d34e4764fa0e4864513cab4a9",
+    "blob": "439b449777a6fc040e7f69107412cd393db15245",
+    "fingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b"
+  },
+  "results": [
+    {
+      "payloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407",
+      "result": {
+        "schema": "agentproof.protocol.receipt-verification-result",
+        "schemaVersion": "2.0.0",
+        "cryptographicallyValid": true,
+        "trusted": true,
+        "signerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+        "reason": "trusted",
+        "verifiedClaims": {
+          "receiptId": "5f090511-6ab1-42ee-af9f-fa9988e97ba4",
+          "actionType": "agentproof.repository_patch.v1",
+          "transactionId": "ffb3dc5f-e991-41d6-9e82-7cf490d09d21",
+          "authorityEnvironment": "production",
+          "executionState": "executed",
+          "verificationState": "verified",
+          "payloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407"
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "payloadDigest": "5e29714e9c4b5dc0d601346210dbb410e65d8107e3f87e67ee87ce26d94544ee",
+      "result": {
+        "schema": "agentproof.protocol.receipt-verification-result",
+        "schemaVersion": "2.0.0",
+        "cryptographicallyValid": true,
+        "trusted": true,
+        "signerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+        "reason": "trusted",
+        "verifiedClaims": {
+          "receiptId": "df0eaf47-e695-4ebe-a313-24cf53b72ecc",
+          "actionType": "agentproof.repository_patch.v1",
+          "transactionId": "ffb3dc5f-e991-41d6-9e82-7cf490d09d21",
+          "authorityEnvironment": "production",
+          "executionState": "executed",
+          "verificationState": "verified",
+          "payloadDigest": "5e29714e9c4b5dc0d601346210dbb410e65d8107e3f87e67ee87ce26d94544ee"
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "limits": [
+    "Fresh checks validate historical receipt structure, digest, signature and authoritative signer trust.",
+    "This is not a fresh repository or hosted runtime observation.",
+    "Predecessor chain was separately checked with the published RC6 verification interface."
+  ],
+  "observationWindow": {
+    "startedAt": "2026-12-29 02:36:14 UTC",
+    "completedAt": "2026-12-29 02:36:14 UTC",
+    "clock": "tool-provided UTC; service result carries no independent observation timestamp"
+  }
+}
