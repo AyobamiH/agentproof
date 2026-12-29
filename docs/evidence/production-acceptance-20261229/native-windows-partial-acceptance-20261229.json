@@ -1,0 +1,176 @@
+{
+  "schema": "agentproof.native-windows-acceptance-readback.v1",
+  "observedOn": "2026-12-29",
+  "evidenceKind": "maintainer_engineering",
+  "independentAdoptionCredit": 0,
+  "status": "PARTIAL_ACCEPTANCE_FULL_TRANSACTION_BLOCKED_MISSING_NATIVE_GIT",
+  "environment": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.24.0"
+  },
+  "release": {
+    "package": "@oneclicksystems/agentproof@0.1.0-rc.6",
+    "tarballUrl": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+    "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+    "bytes": 72720
+  },
+  "decisions": {
+    "cleanInstall": "PASS",
+    "nativeCLIShimHelp": "PASS",
+    "publicSDKAndSchemaImport": "PASS",
+    "fullRepositoryPatchJourney": "BLOCKED_MISSING_NATIVE_GIT",
+    "trustedReceiptProduced": false,
+    "sourceCheckoutUsed": false,
+    "systemToolingInstalled": false,
+    "productionRequests": 0
+  },
+  "nativeGitCheck": {
+    "path": false,
+    "standardSystemInstall": false,
+    "standardPerUserInstall": false,
+    "gitForWindowsRegistry": false
+  },
+  "installedExports": [
+    ".",
+    "./schemas/*",
+    "./development-authority"
+  ],
+  "initialAttempt": {
+    "schema": "agentproof.native-windows-consumer-probe.v1",
+    "startedAt": "2026-12-29T02:09:16.806Z",
+    "evidenceKind": "maintainer_engineering",
+    "independentAdoptionCredit": 0,
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.24.0",
+    "status": "FAIL",
+    "steps": [
+      {
+        "name": "runtime",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "durationMs": 42,
+        "errorCode": null,
+        "status": "PASS"
+      },
+      {
+        "name": "clean-native-install",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "durationMs": 6852,
+        "errorCode": null,
+        "status": "PASS"
+      },
+      {
+        "name": "native-cli-shim-help",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "durationMs": 600,
+        "errorCode": null,
+        "status": "PASS"
+      },
+      {
+        "name": "native-sdk-and-schema-import",
+        "exitCode": 1,
+        "expectedExitCode": 0,
+        "durationMs": 217,
+        "errorCode": null,
+        "status": "FAIL"
+      }
+    ],
+    "nativeGitFound": false,
+    "systemToolingInstalled": false,
+    "productionRequests": 0,
+    "limitations": [
+      "Node/npm already present; native Git absent from PATH and checked standard installation locations.",
+      "This probe cannot establish full repository-patch acceptance without native Git.",
+      "Only the public pinned RC6 tarball is installed, into a new private Windows TEMP directory."
+    ],
+    "release": {
+      "package": "@oneclicksystems/agentproof@0.1.0-rc.6",
+      "tarballUrl": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+      "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+      "bytes": 72720
+    },
+    "failureCode": "ERR_ASSERTION",
+    "failureMessage": "native-sdk-and-schema-import\n\n1 !== 0\n",
+    "completedAt": "2026-12-29T02:09:25.061Z"
+  },
+  "continuation": {
+    "schema": "agentproof.native-windows-consumer-continuation.v1",
+    "startedAt": "2026-12-29T02:10:27.952Z",
+    "evidenceKind": "maintainer_engineering",
+    "independentAdoptionCredit": 0,
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.24.0",
+    "steps": [
+      {
+        "name": "native-supported-sdk-and-schema-import",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "status": "PASS"
+      },
+      {
+        "name": "native-sdk-first-use-missing-git",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "status": "PASS"
+      }
+    ],
+    "status": "PARTIAL_ACCEPTANCE_FULL_TRANSACTION_BLOCKED_MISSING_NATIVE_GIT",
+    "packageVersion": "0.1.0-rc.6",
+    "installedExports": [
+      ".",
+      "./schemas/*",
+      "./development-authority"
+    ],
+    "previousAttempt": {
+      "retained": true,
+      "report": "summary.json",
+      "cause": "probe_requested_unreleased_production_providers_subpath",
+      "productDefect": false,
+      "documentation": "Current README explicitly says production-providers is unreleased and absent from RC6."
+    },
+    "sdkAttempt": {
+      "schema": "agentproof.rc6-sdk-example.v1",
+      "evidenceKind": "maintainer_engineering",
+      "independentAdoptionCredit": 0,
+      "productionAuthorityProven": false,
+      "startedAt": "2026-12-29T02:10:28.125Z",
+      "completedAt": "2026-12-29T02:10:28.130Z",
+      "platform": "win32",
+      "architecture": "x64",
+      "node": "v24.24.0",
+      "package": {
+        "name": "@oneclicksystems/agentproof",
+        "version": "0.1.0-rc.6"
+      },
+      "artifactByteIdentity": "NOT_CHECKED_BY_EXAMPLE",
+      "checks": [
+        {
+          "name": "disposable_clean_repository",
+          "status": "FAIL"
+        }
+      ],
+      "firstTrustedReceiptMs": null,
+      "status": "FAIL",
+      "limitations": [
+        "Disposable local development authority; the operator controls both development keys.",
+        "Independent repository readback is not independent customer adoption or an OpsTruth decision.",
+        "This example does not simulate process termination, concurrency or a hosted provider.",
+        "State and raw receipts are retained privately; the directory is not automatically removed."
+      ],
+      "failureCode": "ENOENT"
+    },
+    "transactionCreated": false,
+    "trustedReceiptProduced": false,
+    "completedAt": "2026-12-29T02:10:28.141Z"
+  },
+  "limitations": [
+    "Limited native Windows loading evidence, not full transaction/compensation/recovery acceptance.",
+    "The initial probe mistakenly requested a documented unreleased production-providers export; its failed record is retained and the supported-export probe passed.",
+    "Existing Node/npm only. Missing native Git was not installed. No WSL result is substituted for Windows."
+  ]
+}

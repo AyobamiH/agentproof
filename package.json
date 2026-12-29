@@ -75,10 +75,12 @@
     "README.md",
     "SECURITY.md",
     "LICENSE",
-    "docs/adoption/*.json"
+    "docs/adoption/*.json",
+    "examples/rc6-sdk-first-use.mjs",
+    "examples/rc6-verify-receipts.mjs"
   ],
   "engines": {
-    "node": ">=22.5.0"
+    "node": "^22.13.0 || >=24.0.0"
   },
   "repository": {
     "type": "git",

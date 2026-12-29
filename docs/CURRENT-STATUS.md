@@ -1,5 +1,68 @@
 # Current status
 
+## Production acceptance closeout — 29 December 2026
+
+This dated synopsis supersedes earlier pending-publication, pending-merge and
+future-provider statements below. Historical checkpoints, signed evidence and
+release identities remain intact. Detailed source identities, test observations,
+PR dispositions and unresolved operational fields are in the
+[29 December engineering reconciliation](evidence/engineering-closeout-20261229.md).
+
+Published `@oneclicksystems/agentproof@0.1.0-rc.6` remains immutable at source
+`a0ee17a70d05bc3c339c0c15be6bb38b4517771a`. Fresh registry retrieval matched the
+recorded SHA-256 and SHA-512; `next` resolves to RC6 and `latest` to RC5.
+The engineering baseline is separate: main
+`0824836cb1774be9568246735cbb0473608134f1` includes AgentProof PRs #23 and #24,
+merged on 26 December. DoneState PR #201 also merged on 26 December. These changes
+are not inside the published RC6 tarball.
+
+| Acceptance decision | Evidence and present disposition |
+| --- | --- |
+| A. Public package | The pinned public package passed 23/23 clean-consumer acceptance checks. The complete CLI journey passed on Linux/WSL2 with Node 24.22.2, and the installed SDK passed 12/12 on both Node 22.13.0 and 24.22.2. Qualify runtime claims and the known contention defect below. |
+| B. Repository patch | Authorised execution, independent file/receipt checks, retry, process-kill/restart recovery and authenticated compensation passed in isolated consumer fixtures. A concurrency availability defect was reproduced in public RC6; its focused source correction passed regression and candidate-consumer checks and still requires protected integration and a separately approved successor release. |
+| C. Hosted production | The original bounded canary passed 17/17 at source `74c12b4e42c8109d34e4764fa0e4864513cab4a9`. Fresh offline verification on 29 December trusted its unchanged original and compensation receipts. Current provider configuration/source-pin revalidation is pending; historical signatures do not establish current deployment health. |
+| D. Cross-product release recovery | PENDING live disposition. Release `416342082` already exists. New isolated three-service and persisted Workers-runtime recovery checks passed with zero additional publication requests. Record the actual AgentProof receipt, independent OpsTruth decision and DoneState terminal state in the dated reconciliation before closing this decision. |
+| E. Independent adoption | 0 qualifying independently evidenced installations out of 10. Automated engineering runs receive zero adoption credit; an absence of qualifying records does not establish that there are no unreported users. |
+| F. Stable release readiness | Not ready for stable promotion. Preserve prerelease status while known release corrections, operational acceptance and the independent-adoption milestone remain outstanding. |
+
+The demonstrated runtime boundary is Node 22.13+ on the 22.x line or Node 24+.
+The source engine range is corrected to `^22.13.0 || >=24.0.0`; plain Node 22.5.0
+fails to load `node:sqlite`. RC6's published `>=22.5.0` metadata is retained as
+historical distribution evidence. The complete new SDK checks cover Node 22.13.0
+and 24.22.2 on Linux/WSL2. Existing genuine macOS CI covers the source candidate;
+a fresh native Windows Node 24.24.0 consumer passed installation, CLI help and
+public imports, but its full SDK journey stopped because native Git is absent.
+No native Windows transaction or public RC6 macOS consumer acceptance is claimed.
+
+A deterministic exclusive-lock fixture also reproduced RC6's early
+`ERR_SQLITE_ERROR: database is locked`. SQLite's existing 5,000 ms
+`busy_timeout` was configured after WAL/schema work. The candidate moves that
+timeout before initialisation and closes a failed database handle. It preserves
+the schema, durable transaction identity and public interfaces. The public RC6
+reproduction failed after 34 ms without mutation; the corrected candidate waited
+936 ms and completed with a trusted receipt. Focused contention/timeout tests
+passed 2/2 on both supported test runtimes. This correction is not published.
+
+The existing four required statuses are `local-ci/linux-node22`,
+`local-ci/linux-node24`, `local-ci/linux-node24-provider` and
+`ci/circleci: genuine-macos-node24`. All passed on the inspected main baseline.
+PR #25's proposed Cloudflare required-CI migration is operationally superseded by
+the established local Linux and genuine macOS gate. Open research PR #27 and
+repository-foundations PR #31 are separate optional work, not production blockers.
+Cloudflare continues to host the existing production service estate.
+
+Use the [published-package first-use guide](adoption/RC6-FIRST-USE.md) and the
+[adoption collection instructions](adoption/README.md). The corrective source/docs
+work keeps package version RC6 until an exact successor release preparation is
+reviewable. Do not republish, restage or reapprove RC6; human npm publication
+approval remains required for a new release.
+
+## Historical checkpoints
+
+The following dated entries record the evidence and decisions available at their
+stated dates. Their unfinished stages must be reconciled against the current
+acceptance record rather than reopened automatically.
+
 ## Private receipt reconciliation candidate (26 December 2026)
 
 AgentProof PR #24 adds a private read-only receipt lookup for DoneState PR #201.
@@ -12,7 +75,7 @@ from that fixture. Preserve release 416342082 and its original execution fence.
 The release-provider development dependency on Wrangler is pinned to 4.177.0
 to clear the dependency audit without changing service activation settings.
 
-## Current release recovery checkpoint — 20 October 2026
+## Historical release recovery checkpoint — 20 October 2026
 
 The last retained live evidence is one publication of disposable release `416342082` by run [39124373253](https://github.com/AyobamiH/agentproof-release-canary/actions/runs/39124373253) at `2026-10-18T11:43:37Z`. Receipt readback failed; attempts 2 and 3 made zero publication requests. Original completion freshness expired at `2026-10-18T11:53:38.649Z`. No release receipt, independent OpsTruth release decision or DoneState terminal VERIFIED is established. The 18 October checkpoint records all four temporary services disabled with the same keys and namespaces; it is historical closure evidence, not a new health observation.
 
@@ -37,7 +100,7 @@ Only `agentproof.repository_patch.v1`: an allowlisted patch against an exact cle
 
 ## Known limitations
 
-The package is ESM-only and requires Node.js 22.5+, Git, and a local filesystem. Linux, macOS, and WSL2 are assumed; native Windows is unvalidated. Published RC6 state/signing are local. The current source adds optional external-provider clients, and a narrowly scoped hosted provider canary. No general-purpose authority, KMS/HSM custody, OS-enforced executor sandbox, hosted coordinator product, or distributed atomic commit is established. Explicit signer pinning is required. Development authority is not production authority.
+The package is ESM-only and requires Git and a local filesystem. Use Node 22.13+ on the 22.x line or Node 24+; the immutable RC6 engine declaration of `>=22.5.0` overstates flag-free support, as corrected in the 29 December synopsis. Linux, macOS, and WSL2 are assumed; native Windows is unvalidated. Published RC6 state/signing are local. The current source adds optional external-provider clients, and a narrowly scoped hosted provider canary. No general-purpose authority, KMS/HSM custody, OS-enforced executor sandbox, hosted coordinator product, or distributed atomic commit is established. Explicit signer pinning is required. Development authority is not production authority.
 
 ## Distribution gate and historical integration baseline
 
@@ -48,8 +111,9 @@ The package now trusts `AyobamiH/agentproof` workflow `release-prerelease.yml`
 for `stage publish` only. The workflow has no direct publication authority, and
 every future stage still requires maintainer inspection and 2FA approval.
 
-The current integration gate is measured independent adoption and a production
-authority/signing provider. DoneState has
+At this historical integration stage, the gates were measured independent
+adoption and a production authority/signing provider. The bounded provider
+acceptance and current remaining gates are reconciled above. DoneState has
 named merge, deployment, and release receipts as future lifecycle candidates.
 AgentProof has not enabled those runtime actions: production authority/signing,
 action-specific threat models, deterministic provider reconciliation, OpsTruth

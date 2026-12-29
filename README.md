@@ -1,6 +1,6 @@
 # AgentProof
 
-AgentProof lets an agent perform an authorised repository change and produce independently verifiable evidence of exactly what happened, under whose authority, with exactly-once execution and deterministic recovery.
+AgentProof lets an authorised developer or agent make an exact repository change and produce independently verifiable evidence of the request, approval, execution and observed result. Durable transaction identity, idempotent execution and deterministic recovery preserve that evidence across retries and interruption within the supported contract.
 
 The `0.1.0-rc.6` prerelease protects one action: `agentproof.repository_patch.v1`. It prepares an exact allowlisted patch against a clean local Git repository, binds approval to that prepared state, mutates in a separate executor process, independently verifies repository state, compensates when possible, and emits a signed Receipt V2.
 
@@ -14,10 +14,18 @@ For critical review of when a signed execution record becomes independently obse
 
 ## Requirements
 
-- Node.js 22.5 or newer
+- Node.js 22.13 or newer on the 22.x line, or Node.js 24 or newer (`^22.13.0 || >=24.0.0`)
 - ESM
 - Git and a local filesystem
 - Linux, macOS, or WSL2; native Windows is not yet validated
+
+Use a maintained Node 24 release for the first-use guide. The immutable RC6 package
+advertises `>=22.5.0`, but its plain CLI and SDK import fail on Node 22.5.0 with
+`ERR_UNKNOWN_BUILTIN_MODULE` for `node:sqlite`. Fresh Linux/WSL2 validation passed
+the complete SDK journey on Node 22.13.0 and the CLI and SDK journeys on Node
+24.22.2. The corrected source engine range above excludes Node 23; it does not
+change RC6's published metadata or assert that every intermediate runtime was
+tested. See the [29 December acceptance record](docs/evidence/engineering-closeout-20261229.md).
 
 ## Install the published prerelease
 
@@ -27,6 +35,13 @@ for reproducibility:
 ```sh
 npm install --save-exact @oneclicksystems/agentproof@0.1.0-rc.6
 ```
+
+Follow [First use with published RC6](docs/adoption/RC6-FIRST-USE.md) for the complete
+CLI and SDK journey, inspection of the exact change, development approval,
+independent receipt verification, restart recovery and authenticated compensation.
+It uses the public package without an AgentProof source checkout. RC6's bundled
+README contains older publication-stage instructions; the current guide corrects
+those instructions while preserving the published bytes.
 
 Release digests and registry evidence are recorded in
 [RC6 reconciliation](docs/evidence/npm-rc6-registry-reconciliation.md). Maintainers
@@ -153,6 +168,30 @@ NODE
 "$AP" compensate --input "$LAB/status-query.json" --receipt-key "$LAB/receipt.pem" --trust-fingerprint "$RECEIPT_FP" --authority-environment development > "$LAB/compensation-receipt.json"
 test "$(git -C "$REPO" status --porcelain)" = ""
 printf 'repository clean after compensation\n'
+
+# The RC6 CLI has no predecessor-chain option; use the public SDK.
+node --input-type=module - "$LAB/receipt.json" "$LAB/compensation-receipt.json" "$RECEIPT_FP" <<'NODE'
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { verifyReceipt } from "@oneclicksystems/agentproof";
+const [originalPath, successorPath, fingerprint] = process.argv.slice(2);
+const original = JSON.parse(fs.readFileSync(originalPath, "utf8"));
+const successor = JSON.parse(fs.readFileSync(successorPath, "utf8"));
+const policy = {
+  trustedSignerFingerprints: [fingerprint],
+  requiredAuthorityEnvironment: "development"
+};
+assert.equal(successor.payload.predecessorPayloadDigest, original.proof.payloadDigest);
+const result = verifyReceipt({ document: successor, predecessorChain: [original], ...policy });
+assert.equal(result.trusted, true);
+assert.equal(result.verifiedClaims.compensationState, "compensated");
+assert.equal(verifyReceipt({ document: successor, ...policy }).trusted, false);
+console.log(JSON.stringify(result, null, 2));
+NODE
+node - "$REPO/protected.txt" <<'NODE'
+const assert = require("node:assert/strict"), fs = require("node:fs");
+assert.equal(fs.readFileSync(process.argv[2], "utf8"), "before\n");
+NODE
 ```
 
 Expected evidence:
@@ -160,7 +199,8 @@ Expected evidence:
 - `verify-receipt` returns `cryptographicallyValid: true` and `trusted: true`;
 - the two SHA-256 values are identical, proving the retry returned the original receipt;
 - compensation returns a Receipt V2 whose `predecessorPayloadDigest` binds the original receipt;
-- the final Git check prints `repository clean after compensation`.
+- the final Git check prints `repository clean after compensation`, and the file has its original bytes;
+- the compensation successor is trusted with its predecessor and rejected without it.
 
 The primary CLI has no force, skip-approval, or auto-approval option. The separate development-authority binary requires explicit `--development`. Development evidence cannot satisfy production authority policy.
 
@@ -182,9 +222,44 @@ import {
 
 Every operation receives an explicit absolute state directory. `reconcileRepositoryPatch` re-observes an interrupted execution and signs only after verified state; compensation after a receipt requires an authenticated successor receipt. Imports perform no network calls, filesystem discovery, environment scanning, or background startup. See [Verified repository patch v1](docs/actions/repository-patch-v1.md) and [Signed receipt V2](docs/protocols/signed-receipt-v2.md).
 
-## Release v1 source candidate (not published or enabled)
+The [runnable RC6 SDK example](examples/rc6-sdk-first-use.mjs) completes the lifecycle
+through installed public exports. Copy it into an isolated consumer containing the
+pinned package and run it with `--development --output <new-absolute-directory>`.
+Use the [separate offline verifier](examples/rc6-verify-receipts.mjs) for the initial
+receipt or authenticated compensation chain in another process. The examples keep
+private state and receipts locally and assign zero independent-adoption credit.
+Same-account process separation does not establish production key isolation.
 
-A narrowly scoped [release v1 source candidate](docs/actions/release-v1-candidate.md) can publish one pre-existing GitHub draft prerelease after a separately signed exact-subject approval, with durable single-effect intent and a distinct domain-separated Receipt V2 verifier. It has candidate schemas and fixture tests only; it is **not part of published RC6's public CLI/SDK**, does not authorise DoneState consequences, and does not reuse the live repository-patch Worker. No production release or independent OpsTruth approval is claimed.
+## Recover an interrupted transaction
+
+Preserve the original state directory, transaction ID, correlation ID, idempotency
+key and received evidence. Read `status` first, then follow the
+[RC6 recovery instructions](docs/adoption/RC6-FIRST-USE.md#resume-after-an-interruption).
+Reconciliation observes an execution whose approval was consumed; it does not
+reapply the patch. Its result may be a receipt or a transaction-status document.
+Verify a returned receipt under the original trust policy.
+
+A valid receipt records a historical fact. After a failed compensation, RC6 can
+return the original receipt while current status is `escalation_required` and the
+approved file has been restored but the whole-repository postcondition failed. Read the current status and repository state before deciding what
+succeeded. Preserve unknown outcomes and avoid deleting state or preparing a new
+transaction to conceal them. A reproduced SQLite initialisation contention defect
+in RC6 has a tested source correction; it is not fixed in the published tarball.
+
+## Release v1 experimental source and service capability
+
+The narrowly scoped [release v1 candidate](docs/actions/release-v1-candidate.md)
+remains outside published RC6's public CLI/SDK. Its disposable GitHub release
+`416342082` was published once on 18 October 2026; receipt readback then failed.
+The original publication history and permanent execution fence are retained.
+See [Current status](docs/CURRENT-STATUS.md) for the latest evidenced recovery
+disposition. Recovery requires zero additional publication requests.
+
+That separate workload uses its own exact-subject approval and release services.
+It does not broaden the public `agentproof.repository_patch.v1` action or establish
+general release authority. AgentProof supplies the transaction and evidence
+mechanism, DoneState orchestrates authorised work, and OpsTruth independently
+verifies the result.
 
 The [independent-adoption tracker](https://github.com/AyobamiH/agentproof/issues/14) remains open for genuine outside installation observations. No synthetic canary counts as an external adopter.
 

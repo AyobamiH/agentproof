@@ -1,0 +1,30 @@
+[
+  {
+    "id": 405381381,
+    "tag": "v0.1.0-rc.6",
+    "target": "a0ee17a70d05bc3c339c0c15be6bb38b4517771a",
+    "publishedAt": "2026-10-07T04:34:23Z",
+    "assets": [
+      {
+        "id": 617574733,
+        "name": "oneclicksystems-agentproof-0.1.0-rc.6.tgz",
+        "size": 72720,
+        "digest": "sha256:f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca"
+      }
+    ]
+  },
+  {
+    "id": 373582006,
+    "tag": "v0.1.0-rc.5",
+    "target": "39e88852cc0b7c0f3b109322f600da9d42931514",
+    "publishedAt": "2026-08-20T08:23:49Z",
+    "assets": [
+      {
+        "id": 521968369,
+        "name": "oneclicksystems-agentproof-0.1.0-rc.5.tgz",
+        "size": 68591,
+        "digest": "sha256:a7e085a9202e88db02511309b2ee5f9c62cd4bbb69cb00c4c609b8116eee2a7a"
+      }
+    ]
+  }
+]

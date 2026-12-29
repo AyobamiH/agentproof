@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-29T02:11:55.510678+00:00",
+  "package": "@oneclicksystems/agentproof",
+  "version": "0.1.0-rc.5",
+  "source": "39e88852cc0b7c0f3b109322f600da9d42931514",
+  "sha256": "a7e085a9202e88db02511309b2ee5f9c62cd4bbb69cb00c4c609b8116eee2a7a",
+  "bytes": 68591,
+  "githubAssetId": 521968369,
+  "match": true,
+  "scope": "distribution byte identity only; current consumer journey exercised RC6",
+  "independentAdoptionCredit": 0
+}
