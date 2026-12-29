@@ -1,0 +1,82 @@
+{
+  "schema": "agentproof.macos-existing-ci-readback.v1",
+  "retrievedOn": "2026-12-29",
+  "readOnly": true,
+  "workflowDispatched": false,
+  "independentAdoptionCredit": 0,
+  "sourceCommit": "0824836cb1774be9568246735cbb0473608134f1",
+  "branch": "main",
+  "jobNumber": 16,
+  "jobUrl": "https://circleci.com/gh/AyobamiH/agentproof/16",
+  "workflowId": "8d58b7df-131e-47ed-a87a-0ba91eb7dafb",
+  "jobId": "857dd173-f5cc-454a-83be-f4871aae7ade",
+  "status": "success",
+  "startedAt": "2026-12-26T01:37:50.179Z",
+  "completedAt": "2026-12-26T01:38:06.452Z",
+  "environment": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "macOS": "26.3",
+    "build": "25D125",
+    "node": "24.22.2",
+    "resourceClass": "m4pro-medium",
+    "checksumVerifiedNode": true
+  },
+  "observations": {
+    "compiledTestsPassed": 76,
+    "scriptTestsPassed": 22,
+    "sourceCheck": "PASS",
+    "installedCandidateAcceptance": "PASS",
+    "installedCandidateChecks": 21,
+    "receiptProbeScope": "existing candidate acceptance runner"
+  },
+  "sources": [
+    "https://api.github.com/repos/AyobamiH/agentproof/commits/0824836cb1774be9568246735cbb0473608134f1/status",
+    "https://circleci.com/api/v2/project/gh/AyobamiH/agentproof/job/16",
+    "https://circleci.com/api/v1.1/project/github/AyobamiH/agentproof/16",
+    "https://github.com/AyobamiH/agentproof/blob/0824836cb1774be9568246735cbb0473608134f1/.circleci/config.yml"
+  ],
+  "steps": [
+    {
+      "name": "Verify genuine macOS and exact commit",
+      "exitCode": 0,
+      "status": "success",
+      "startedAt": "2026-12-26T01:37:52.823Z",
+      "completedAt": "2026-12-26T01:37:53.207Z"
+    },
+    {
+      "name": "Install checksum-verified Node.js 24 without paid services",
+      "exitCode": 0,
+      "status": "success",
+      "startedAt": "2026-12-26T01:37:53.273Z",
+      "completedAt": "2026-12-26T01:37:55.029Z"
+    },
+    {
+      "name": "Reproduce AgentProof macOS validation and installed-package acceptance",
+      "exitCode": 0,
+      "status": "success",
+      "startedAt": "2026-12-26T01:37:55.091Z",
+      "completedAt": "2026-12-26T01:38:06.188Z"
+    }
+  ],
+  "relevantLogLines": [
+    "> npm run typecheck && npm test && npm run docs:check && npm run pack:audit",
+    "ℹ tests 76",
+    "ℹ pass 76",
+    "ℹ fail 0",
+    "ℹ tests 22",
+    "ℹ pass 22",
+    "ℹ fail 0",
+    "> @oneclicksystems/agentproof@0.1.0-rc.6 docs:check",
+    "documentation closure: ok",
+    "{\"status\":\"PASS\",\"checks\":21,\"independentAdoptionCredit\":0}",
+    "{\"platform\":\"darwin\",\"arch\":\"arm64\",\"commit\":\"0824836cb1774be9568246735cbb0473608134f1\",\"acceptance\":\"PASS\"}"
+  ],
+  "limitations": [
+    "Historical execution on 26 December, freshly read on 29 December; not a new run.",
+    "The job packs current source and validates an unpublished candidate; it does not retrieve immutable registry RC6.",
+    "New source corrections are outside this exact revision and require the existing protected macOS check.",
+    "Candidate acceptance JSON was in a temporary directory removed by the workflow; provider status and step logs survive. No detailed candidate report or new artifact hash is claimed.",
+    "No new native Windows execution or independent adoption is established."
+  ]
+}

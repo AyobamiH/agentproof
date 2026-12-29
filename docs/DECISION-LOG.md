@@ -1,5 +1,22 @@
 # Decision log
 
+## 2026-12-29 — Correct observed consumer defects without rewriting RC6
+
+- **Context:** Fresh clean consumers retrieved the immutable RC6 tarball and completed the CLI and SDK journeys. Plain Node 22.5.0 could not import `node:sqlite`; the complete SDK lifecycle passed on Node 22.13.0 and 24.22.2. Concurrent consumers exposed a separate SQLite initialisation failure before the existing busy timeout was configured. The public release identity and its signed historical evidence remain valid records.
+- **Decision:** Set the source engine range to `^22.13.0 || >=24.0.0`. This excludes unsupported early Node 22 and the Node 23 line; it is not an assertion that every version in the range was individually tested. Prefer maintained Node 24 for onboarding. Move the existing 5,000 ms `busy_timeout` before WAL/schema setup and close the database handle if initialisation fails. Preserve durable schema, transaction IDs, approval consumption, fencing and public interfaces.
+- **Evidence:** Public CLI/SDK installation and lifecycle checks; 12/12 SDK checks on each of Node 22.13.0 and 24.22.2; a public RC6 exclusive-lock reproduction rejected preparation after 34 ms without mutation. The corrected candidate waited 936 ms and produced a trusted receipt. Two focused multi-process contention tests failed before the correction and passed afterwards on both test runtimes; eight candidate reliability fixtures passed. See the [29 December reconciliation](evidence/engineering-closeout-20261229.md).
+- **Consequences:** Integrate the narrow correction through protected CI. The corrective source/docs branch retains package version `0.1.0-rc.6` until an exact successor preparation is reviewed; any new locally packed bytes are an unpublished source candidate, never public RC6. A successor needs a new version, release notes, source/tarball identities, clean-consumer acceptance and maintainer npm 2FA approval. Do not republish RC6 or move its tags.
+- **Alternatives:** Requiring an experimental flag for Node 22.5 as the standard first-use path would retain an untested lifecycle boundary. Replacing the store, increasing the timeout or introducing another transaction mechanism is unnecessary for the demonstrated ordering defect.
+- **Reconsider when:** A later runtime or storage change has independent compatibility evidence, or a reproduced failure requires a different bounded correction.
+
+## 2026-12-29 — Preserve completed milestones and separate operational acceptance
+
+- **Context:** October handoffs were overtaken by merged AgentProof PRs #23/#24 and DoneState PR #201 on 26 December. The npm distribution and original 17/17 hosted patch canary already passed. Original release `416342082` was published once; its readback recovery must preserve the expired historical completion and permanent publication fence.
+- **Decision:** Continue the accepted deterministic Durable Object recovery through the normal private provider interfaces with zero additional publication requests. Record an actual receipt, fresh observation, independent OpsTruth decision and DoneState terminal disposition separately. A synthetic `VERIFIED` result or valid historical receipt alone cannot settle the live run. Keep Pi Durable/PiHarness deferred under the existing 20 October decision.
+- **Evidence:** Exact PR/source reconciliation, historical hosted receipt re-verification and fresh three-service/workerd restart checks in the [29 December record](evidence/engineering-closeout-20261229.md). Existing protected Linux and genuine macOS CI supersedes PR #25's proposed required-provider migration.
+- **Consequences:** PR #27 research and PR #31 repository foundations remain optional and cannot become unproved production prerequisites. Correct source/docs drift without deleting historical evidence or broadening the public action. Qualifying independent adoption remains 0/10; internal installations receive no adoption credit and stable promotion remains unsupported.
+- **Reconsider when:** Fresh production evidence resolves the live disposition, genuine participant records change the adoption count, or usage demonstrates a need for a wider action/harness contract.
+
 ## 2026-10-13 — Implement explicit external-provider clients before activation
 
 - **Context:** adoption/recovery tooling is merged. The user requested immediate remaining engineering work, while no production provider configuration or custody evidence is available in this repository.

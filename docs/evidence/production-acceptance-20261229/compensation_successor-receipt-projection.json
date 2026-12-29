@@ -1,0 +1,51 @@
+{
+  "evidenceKind": "REDACTED_RECEIPT_PROJECTION_NOT_A_SIGNED_DOCUMENT",
+  "standaloneCryptographicVerificationPossible": false,
+  "sourceReceiptSha256": "0bdd336eb657857dc7c9f20a29e25d5643ad0b4d7ad7cdb18ce9adacb834aefe",
+  "originalPayloadDigest": "cb5ca1a6def50a93e9283674b8a5fa4918858e39e54a4f3daf585a02727d08f8",
+  "disclosure": "Local absolute paths, detailed execution evidence, signature bytes and key material omitted. Original signed receipt retained unchanged privately.",
+  "payload": {
+    "schemaId": "agentproof.signed-receipt.v2",
+    "schemaVersion": "2.0.0",
+    "receiptFormatVersion": "v2",
+    "actionType": "agentproof.repository_patch.v1",
+    "receiptId": "b54cf1b6-fce7-43b0-91ff-9b17bc8fe580",
+    "issuedAt": "2026-12-29T01:50:04.644Z",
+    "transactionId": "548ec9f6-7bb5-4c93-a8ab-570a5a8f7218",
+    "correlationId": "rc6-sdk-6bd518e7-5374-4aa9-b618-76c0414992d6",
+    "intentDigest": "6d7edbd687b4495ab089bfa30da829efa2c3a5ada29df8d36433f00b29ccdca2",
+    "actionDigest": "7f7d74dcdb23ded3b0dcc689b1d00cd408f6907cfc72e58d3cbf737ed284963d",
+    "preparedActionDigest": "fe746bfab9672344edd79b6801cf727e8d43d35e2931d4aadf76579ab9f7d8f1",
+    "authorityEnvironment": "development",
+    "policyVersion": "agentproof.repository-patch.v1",
+    "approvalBindingDigest": "847eee7e113314891b031f2e5ac542f06bc25047e6329e6e79b2a1bd42164550",
+    "approvalDecisionDigest": "5bba2ab7613f661b912ab7103805ac128e4dc73df50596ca258b6f7313f1cb65",
+    "approvalAuthorityEvidence": "receipt_signer_attests_portable_authority_verified",
+    "beforeStateDigest": "dff23fd4760e6552a9974a1e66a95fff3e77426c2cfce5ae7b305100d69d1f5a",
+    "proposedStateDigest": "96e64849fe02ddcd8e28f0636fefb09c88895500c32f821ba946ff703fb5e4e5",
+    "observedStateDigest": "96e64849fe02ddcd8e28f0636fefb09c88895500c32f821ba946ff703fb5e4e5",
+    "executionState": "executed",
+    "verificationState": "verified",
+    "compensationState": "compensated",
+    "evidenceDigests": {
+      "readOnlyEvidenceDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "executionEvidenceDigest": "775937c3bd35f89f43f87e29ebbe0144cb3c7ddd775fcd642b18dbfeb9ead3a0",
+      "verificationEvidenceDigest": "23f998b6254f47f8aee737959cc326ce97bd660b730faea23e7ed5ef5d29a4b0",
+      "compensationEvidenceDigest": "171445b98b874a6c5152995a0e712c2635ec39a7bc37778d4168634edc731744"
+    },
+    "signerRole": "independent_receipt_signer",
+    "signingPolicyId": "rc6-development-receipt",
+    "predecessorPayloadDigest": "136b0ecc455eec2aee35f613febb7bdadb81f1a7f4a77ce313d7c74b8df95b65"
+  },
+  "observedVerification": {
+    "schemaVersion": "2.0.0",
+    "cryptographicallyValid": true,
+    "trusted": true,
+    "signerFingerprint": "sha256:ee53cb3719f9406a522ccab3836f5c3a2a7b3442230abdcc7c1d263a935d33d6"
+  },
+  "trustLimitations": [
+    "Development authority under one maintainer-controlled operating-system account.",
+    "Local offline verifier is not an independent OpsTruth decision.",
+    "Historical signed fact is not a fresh current-repository-state claim."
+  ]
+}

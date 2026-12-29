@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-29T02:08:30.758723+00:00",
+  "tags": {
+    "next": "0.1.0-rc.6",
+    "latest": "0.1.0-rc.5"
+  },
+  "versions": [
+    {
+      "version": "0.1.0-rc.5",
+      "gitHead": null,
+      "tarball": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.5.tgz",
+      "integrity": "sha512-BC9RJzgn6SVmOcB0jzYMBzGLFkByW11CgthWW5LixEvCFyYJfmHyD/JjW509xHo2VdQir4tjZvIw4TcvQDFI+Q==",
+      "publishedAt": "2026-08-20T08:29:18.587Z"
+    },
+    {
+      "version": "0.1.0-rc.6",
+      "gitHead": null,
+      "tarball": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+      "integrity": "sha512-+PoO/Q2su6AreygVjMzmeVQEA/+H2/LXVHqNw+ttVh/n+7m0tl52j3JiEm3tj2fo36sJq20mzEhEsnvub8tRFA==",
+      "publishedAt": "2026-10-09T12:47:53.005Z"
+    }
+  ]
+}

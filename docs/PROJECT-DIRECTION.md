@@ -2,11 +2,32 @@
 
 AgentProof is a framework-neutral action transaction and proof-of-outcome layer for coding agents, autonomous operators, and the organisations authorising their work.
 
-Its first commercial wedge is a verified local repository patch: an agent prepares an exact change, receives transaction-bound authority, executes it exactly once, independently verifies repository state, compensates where possible, and issues a signed receipt. Developers adopt the portable CLI/SDK; agent platforms and enterprises are the expected buyers of production authority, shared policy, verification, and evidence retention.
+Its first commercial wedge is a verified local repository patch: an agent prepares an exact change, receives transaction-bound authority, executes within a durable idempotency contract, independently verifies repository state, compensates where possible, and issues a signed receipt. Developers adopt the portable CLI/SDK; agent platforms and enterprises are the expected buyers of production authority, shared policy, verification, and evidence retention. Those expected buyers are a product hypothesis, not established adoption.
 
 ## What is proven
 
-The local `agentproof.repository_patch.v1` lifecycle, durable SQLite state, approval replay protection, separate executor, deterministic reconciliation, independent verification, Receipt V2, append-only compensation successors, CLI/SDK package, and development-authority separation have passed automated and isolated agent validation. RC5 moves that unchanged capability into its standalone source boundary. Its GitHub and npm prereleases are published, with matching artifact bytes and a verified clean consumer. RC6 is the current prerelease, published on GitHub and npm under `next` after maintainer 2FA approval, with matching artifact bytes and clean-install verification. See [Current status](CURRENT-STATUS.md) for version-specific evidence.
+Published `@oneclicksystems/agentproof@0.1.0-rc.6` supports one public action,
+`agentproof.repository_patch.v1`. Its exact source is
+`a0ee17a70d05bc3c339c0c15be6bb38b4517771a`. Fresh 29 December registry retrieval,
+artifact comparison and clean installation confirmed the existing distribution.
+The CLI and SDK completed the development lifecycle independently of a source
+checkout. This is automated engineering evidence with zero independent-adoption
+credit. The measured runtime and concurrency limitations are recorded in
+[Current status](CURRENT-STATUS.md).
+
+The bounded hosted repository-patch canary passed 17/17 checks at source
+`74c12b4e42c8109d34e4764fa0e4864513cab4a9`. Its original receipt and compensation
+successor were freshly verified offline using the public RC6 SDK on 29 December.
+That establishes the historical signed evidence under the selected trust policy,
+not general provider readiness or current deployment health.
+
+A separate experimental release workload published one disposable GitHub release
+on 18 October and stalled during receipt readback. The deterministic recovery
+architecture and December corrections are merged; isolated cross-service and
+persisted Workers-runtime recovery checks pass. Its actual release receipt,
+independent OpsTruth outcome and DoneState settlement are separate live acceptance
+decisions in the [dated reconciliation](evidence/engineering-closeout-20261229.md).
+Release-service work is outside RC6's public CLI/SDK.
 
 ## Non-negotiable boundaries
 
@@ -17,13 +38,44 @@ The local `agentproof.repository_patch.v1` lifecycle, durable SQLite state, appr
 - Receipt trust requires an explicitly trusted signer fingerprint.
 - Signed receipts are immutable; compensation creates a successor.
 - Development authority never satisfies production policy.
+- An unknown outcome remains unknown until supported evidence resolves it; a historical receipt does not establish later repository state.
+- AgentProof provides the transaction and evidence mechanism, DoneState orchestrates authorised work, and OpsTruth independently verifies the result.
 
 ## Now and next
 
-The standalone public prerelease is complete. Measure ten independent agent installations and successful verified repository changes using the [adoption validation tools](adoption/README.md). Repair portability and documentation defects found through adoption. The next security milestone is a production authority/signing provider. Add one more action only when usage evidence demands it.
+The public RC6 distribution is complete and remains immutable. Finish protected
+integration of the demonstrated Node engine and SQLite initialisation corrections,
+validate an exact successor candidate and retain human npm publication approval.
+The corrective source/docs branch can keep the RC6 version while being clearly
+labelled unpublished; it must not overwrite or republish RC6.
 
-Do not build a dashboard, payments, marketplace, broad agent operating system, connector catalogue, MCP directory, or speculative action set yet. OpenClaw is the first adapter and dogfood environment, not the product boundary.
+Complete current operational acceptance of the existing bounded provider workload
+and reconcile the original release without another publication request. Preserve
+the accepted Durable Object recovery design, original transaction/fence and
+service responsibilities. A new agent harness, speculative research or an
+alternative CI platform is not required to complete those existing contracts.
 
-Evidence changes the roadmap: record observed adoption, failures, security findings, and decision consequences in [Adoption validation](ADOPTION-VALIDATION.md), [Current status](CURRENT-STATUS.md), and the [Decision log](DECISION-LOG.md), then adjust [Roadmap](ROADMAP.md). Never rewrite historical evidence.
+Measure ten genuine independent installations and their first trusted receipts
+using the [published-package first-use guide](adoption/RC6-FIRST-USE.md) and
+[adoption validation tools](adoption/README.md). The 29 December collection has
+0 qualifying independently evidenced installations out of 10. Record actual
+setup time, failures, assistance, trust comprehension, retries, recovery and
+integration intent. Keep automated runs separate. Stable promotion remains
+unsupported while these readiness gaps remain.
 
-Further authority: [Product north star](PRODUCT-NORTH-STAR.md), [Architecture](ARCHITECTURE.md), [Trust model](TRUST-MODEL.md), [Security](../SECURITY.md), [research rationale](research/ai-agent-market-research-2026.md), and [RC1–RC4 evidence](evidence/rc1-to-rc4-validation-summary.md).
+Do not build a dashboard, payments, marketplace, broad agent operating system,
+connector catalogue, MCP directory, or speculative action set yet. Add one more
+public action only when usage evidence demands it. OpenClaw remains an adapter
+and dogfood environment, not the product boundary.
+
+Evidence changes the roadmap: record observed adoption, failures, security
+findings, and decision consequences in [Adoption validation](ADOPTION-VALIDATION.md),
+[Current status](CURRENT-STATUS.md), and the [Decision log](DECISION-LOG.md), then
+adjust [Roadmap](ROADMAP.md). Preserve dated historical evidence. Supply verified
+demonstrations and bounded claims to the existing Portfolio GTM owner;
+engineering acceptance, adoption and marketing publication remain distinct.
+
+Further authority: [Product north star](PRODUCT-NORTH-STAR.md),
+[Architecture](ARCHITECTURE.md), [Trust model](TRUST-MODEL.md),
+[Security](../SECURITY.md), [research rationale](research/ai-agent-market-research-2026.md),
+and [RC1–RC4 evidence](evidence/rc1-to-rc4-validation-summary.md).

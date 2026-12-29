@@ -1,0 +1,159 @@
+{
+  "schema": "agentproof.recovery-engineering-revalidation.v1",
+  "observedAt": "2026-12-29T01:51:19.175375+00:00",
+  "environment": "A5 Pro, Ubuntu 24.04 under WSL, Node.js 24.22.2",
+  "scope": "Isolated synthetic three-service fixture, persisted workerd restart test, local AgentProof provider checks and offline Worker compilation. No production acceptance is inferred.",
+  "sources": {
+    "donestate": {
+      "commit": "cbbfee63341c37965ef8774fa6c7fc0b3a90e178",
+      "tree": "84283ef63908b356d45a034a947048a58644152b"
+    },
+    "opstruth": {
+      "commit": "af40835336f55ac2d3fab45e3304a27c7a18f9ca",
+      "tree": "bfbaf7ae75b6b75122270746a89211794876e516"
+    },
+    "agentproof": {
+      "commit": "0824836cb1774be9568246735cbb0473608134f1",
+      "tree": "1dd0e1421c52abdc77891fdc532d18de3238fe6a"
+    }
+  },
+  "independentAdoptionCredit": 0,
+  "additionalPublicationRequests": 0,
+  "liveProductionRecoveryAttempted": false,
+  "threeService": {
+    "reportSha256": "b37f71f863201cf632bd312af6ce53de8340f54e275bb88229fcc8ff62c2a55e",
+    "fixture": {
+      "schema": "release-recovery-cross-service-fixture.v1",
+      "fixtureOnly": true,
+      "publicationAgeDays": 90,
+      "observedAt": "2026-12-29T01:48:41.820Z",
+      "fixtureClock": "2027-01-16T11:43:03.004Z",
+      "outcome": "VERIFIED",
+      "outageReason": "public_readback_unavailable",
+      "reconstructedBetweenStages": true,
+      "completionPreserved": true,
+      "additionalPublicationRequests": 0,
+      "providerGetCount": 12,
+      "alarmAttempts": 5,
+      "signingCalls": 1,
+      "reconciliationReads": 1,
+      "signerResponseLost": true,
+      "terminalDuplicateNoOp": true,
+      "sourceHashes": {
+        "agentproof": "36d8d38ebfb149ac5470dcfbc0aa3124ba0820b0fbcf6e763f2fde0a4c656319",
+        "opstruth": "d4df1b2485a38870cc745676faa8daf958d510560d92dbb36de2abf9ebbdef72"
+      }
+    }
+  },
+  "workerd": {
+    "reportSha256": "0ba62542e7382b571032d63e5bb43809ed62b75d8c0d4940d4485b7c034fcfc8",
+    "status": "PASS",
+    "fixtureOnly": true,
+    "persistedSQLiteRestart": true,
+    "nativeAlarmStages": 3,
+    "namedBindings": true,
+    "syntheticTerminalStatus": "VERIFIED",
+    "originalCompletionPreserved": true,
+    "publicRecoveryRouteStatus": 404,
+    "interruptedSignerReconciled": true,
+    "signingReplayed": false,
+    "privateReadReceiptRpc": true,
+    "steps": [
+      {
+        "name": "runtime-dependencies",
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 13.402,
+        "logSha256": "f6f225e2b82bf84983f27b7ee68fa227197059f1ba9253627e44e43a7a41e817"
+      },
+      {
+        "name": "workerd-recovery",
+        "command": [
+          "npm",
+          "run",
+          "test:runtime"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 5.629,
+        "logSha256": "3031ba925b5812e98b55c4fab4f2f145c942e39055b0929f3d2857fa015b1786"
+      }
+    ]
+  },
+  "build": {
+    "reportSha256": "f704aa9a1c92b0e21586572e171a8679d07c03f15b34b2b0abe0972020101e52",
+    "status": "PASS",
+    "wranglerVersions": {
+      "agentproof": "4.177.0",
+      "donestate": "4.177.0"
+    },
+    "providerTests": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "dependencyAudit": {
+      "vulnerabilities": 0
+    },
+    "deploymentAttempted": false,
+    "cloudflareCredentialsSupplied": false,
+    "trackedConfigurationsChanged": false,
+    "bundles": [
+      {
+        "path": "ap/approval/README.md",
+        "bytes": 128,
+        "sha256": "57ce62fddc80ebc60d18ec75f4093d9eb1123fadec20aeccb284c49354a63c0b"
+      },
+      {
+        "path": "ap/approval/entrypoints.js",
+        "bytes": 117086,
+        "sha256": "12b5848f21a7df7a8a6655e6361f5c30c8b6d098a6809ca45fc9b270fbdb9231"
+      },
+      {
+        "path": "ap/approval/entrypoints.js.map",
+        "bytes": 201287,
+        "sha256": "8b3fd9093c0fa4dbe71578ee04adb9c6bb2e7e23baec6ab8372e3937011de599"
+      },
+      {
+        "path": "ap/signing/README.md",
+        "bytes": 124,
+        "sha256": "12abc1dc0c4e2ee1b9193a66d27ccf11b3121e11ce66b9d75cc52bd5d6b96b65"
+      },
+      {
+        "path": "ap/signing/entrypoints.js",
+        "bytes": 117086,
+        "sha256": "12b5848f21a7df7a8a6655e6361f5c30c8b6d098a6809ca45fc9b270fbdb9231"
+      },
+      {
+        "path": "ap/signing/entrypoints.js.map",
+        "bytes": 201286,
+        "sha256": "00dc25dc62a65ee707361a753f3e3728ffff1ab03d565c76978753f9b82482ff"
+      },
+      {
+        "path": "ds/README.md",
+        "bytes": 125,
+        "sha256": "ec178a4b3f3e5d0b3cf64eb744ea9b5a75c01c38d9130b1e3c00b18e2907e5d9"
+      },
+      {
+        "path": "ds/entrypoints.js",
+        "bytes": 113267,
+        "sha256": "6dad6b2121f4edd4ad168eb90d9ad4c65c2b6aadbd59108bafd898fe727cd6d9"
+      },
+      {
+        "path": "ds/entrypoints.js.map",
+        "bytes": 195904,
+        "sha256": "204256051cb84865841e89b38bcf65a62ac06a141276d082150104e52066e140"
+      }
+    ],
+    "trackedServiceDiffs": {
+      "agentproof": "",
+      "donestate": ""
+    }
+  }
+}

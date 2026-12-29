@@ -1,0 +1,153 @@
+{
+  "schema": "agentproof.engineering-acceptance.v1",
+  "evidenceKind": "maintainer_engineering",
+  "independentAdoptionCredit": 0,
+  "productionAuthorityProven": false,
+  "startedAt": "2026-12-29T01:44:42.444Z",
+  "completedAt": "2026-12-29T01:44:45.231Z",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v24.22.2",
+  "artifact": {
+    "name": "@oneclicksystems/agentproof",
+    "version": "0.1.0-rc.6",
+    "sourceCommit": "a0ee17a70d05bc3c339c0c15be6bb38b4517771a",
+    "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+    "integrity": "sha512-+PoO/Q2su6AreygVjMzmeVQEA/+H2/LXVHqNw+ttVh/n+7m0tl52j3JiEm3tj2fo36sJq20mzEhEsnvub8tRFA==",
+    "tarball": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+    "kind": "published_release",
+    "registrySignature": "PASS",
+    "registryKeyId": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+  },
+  "checks": [
+    {
+      "name": "registry_metadata",
+      "status": "PASS",
+      "durationMs": 355
+    },
+    {
+      "name": "registry_signature",
+      "status": "PASS",
+      "durationMs": 44
+    },
+    {
+      "name": "download_exact_release",
+      "status": "PASS",
+      "durationMs": 436
+    },
+    {
+      "name": "release_digest",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "clean_offline_install",
+      "status": "PASS",
+      "durationMs": 469
+    },
+    {
+      "name": "package_identity",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "name": "cli_help",
+      "status": "PASS",
+      "durationMs": 53
+    },
+    {
+      "name": "development_cli_help",
+      "status": "PASS",
+      "durationMs": 52
+    },
+    {
+      "name": "package_exports",
+      "status": "PASS",
+      "durationMs": 55
+    },
+    {
+      "name": "disposable_repository",
+      "status": "PASS",
+      "durationMs": 35
+    },
+    {
+      "name": "prepare",
+      "status": "PASS",
+      "durationMs": 201
+    },
+    {
+      "name": "approval_request",
+      "status": "PASS",
+      "durationMs": 55
+    },
+    {
+      "name": "development_approval",
+      "status": "PASS",
+      "durationMs": 60
+    },
+    {
+      "name": "reject_development_as_production",
+      "status": "PASS",
+      "durationMs": 61
+    },
+    {
+      "name": "execute",
+      "status": "PASS",
+      "durationMs": 284
+    },
+    {
+      "name": "independent_cli_receipt_verification",
+      "status": "PASS",
+      "durationMs": 57
+    },
+    {
+      "name": "reject_untrusted_signer",
+      "status": "PASS",
+      "durationMs": 61
+    },
+    {
+      "name": "reject_tampered_receipt",
+      "status": "PASS",
+      "durationMs": 57
+    },
+    {
+      "name": "exactly_once_retry",
+      "status": "PASS",
+      "durationMs": 63
+    },
+    {
+      "name": "reconcile_without_reexecution",
+      "status": "PASS",
+      "durationMs": 58
+    },
+    {
+      "name": "compensate",
+      "status": "PASS",
+      "durationMs": 142
+    },
+    {
+      "name": "verify_authenticated_successor_chain",
+      "status": "PASS",
+      "durationMs": 56
+    },
+    {
+      "name": "clean_compensation",
+      "status": "PASS",
+      "durationMs": 5
+    }
+  ],
+  "status": "PASS",
+  "firstTrustedReceiptMs": 2335,
+  "exports": {
+    "rootExports": 20,
+    "developmentExports": 2,
+    "schemas": 9
+  },
+  "receipts": {
+    "initialPayloadDigest": "583bc1429027239c3fc8d9556293001bb7eba26f829b31e020f864c9aa77ecb9",
+    "successorPayloadDigest": "d069fb0254e0cbaf2b0a6259b7755a8a69cb8a2a11a7a1bff0310a5d1aae8627",
+    "predecessorPayloadDigest": "583bc1429027239c3fc8d9556293001bb7eba26f829b31e020f864c9aa77ecb9",
+    "signerFingerprint": "sha256:12728d66d2929841eff67584c3b6a68856a356c198cd487ac7009876dd3c7214"
+  },
+  "temporaryStateRemoved": true
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "agentproof.historical-hosted-receipt-reverification.v1",
+  "observedAt": "2026-12-29T02:00:55.452Z",
+  "evidenceKind": "maintainer_offline_reverification",
+  "independentAdoptionCredit": 0,
+  "status": "PASS",
+  "verifier": {
+    "package": "@oneclicksystems/agentproof@0.1.0-rc.6",
+    "tarballSha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+    "node": "v24.22.2",
+    "platform": "linux"
+  },
+  "historicalEvidence": {
+    "workflow": "https://github.com/AyobamiH/agentproof/actions/runs/39124046639",
+    "sourceCommit": "74c12b4e42c8109d34e4764fa0e4864513cab4a9",
+    "reportSha256": "ad6f58bdd7bd3eeb41400c6260851daac17801c570c17ce45e3e79cd14e2c440",
+    "startedAt": "2026-10-18T11:38:34.468Z",
+    "completedAt": "2026-10-18T11:38:36.551Z",
+    "recordedCheckCount": 17,
+    "recordedChecks": [
+      {
+        "name": "deployed_exact_source:agentproof-approval.woeinvests.workers.dev",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_unauthenticated:agentproof-approval.woeinvests.workers.dev",
+        "status": "PASS"
+      },
+      {
+        "name": "deployed_exact_source:agentproof-receipt.woeinvests.workers.dev",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_unauthenticated:agentproof-receipt.woeinvests.workers.dev",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_cross_service_token",
+        "status": "PASS"
+      },
+      {
+        "name": "prepare_exact_patch",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_wrong_request",
+        "status": "PASS"
+      },
+      {
+        "name": "live_production_approval",
+        "status": "PASS"
+      },
+      {
+        "name": "durable_approval_retry",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_development_environment_before_mutation",
+        "status": "PASS"
+      },
+      {
+        "name": "recoverable_lost_signing_response",
+        "status": "PASS"
+      },
+      {
+        "name": "reconcile_without_reexecution",
+        "status": "PASS"
+      },
+      {
+        "name": "independent_offline_cli_verification",
+        "status": "PASS"
+      },
+      {
+        "name": "exactly_once_retry_without_signing",
+        "status": "PASS"
+      },
+      {
+        "name": "reject_altered_authority_at_signer",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated_compensation",
+        "status": "PASS"
+      },
+      {
+        "name": "offline_successor_chain_and_restored_repository",
+        "status": "PASS"
+      }
+    ],
+    "authorityScope": "one disposable repository-patch in a pinned workflow",
+    "custody": "cloudflare-encrypted-worker-secret",
+    "hardwareCustodyProven": false
+  },
+  "selectedTrust": {
+    "source": "https://github.com/AyobamiH/agentproof/blob/74c12b4e42c8109d34e4764fa0e4864513cab4a9/services/production-provider/public-trust.json",
+    "gitBlobSha": "439b449777a6fc040e7f69107412cd393db15245",
+    "receiptSignerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+    "authorityEnvironment": "production",
+    "selectedFromReceipt": false
+  },
+  "receipts": {
+    "initialPayloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407",
+    "initialIssuedAt": "2026-10-18T11:38:36.096Z",
+    "successorPayloadDigest": "5e29714e9c4b5dc0d601346210dbb410e65d8107e3f87e67ee87ce26d94544ee",
+    "successorIssuedAt": "2026-10-18T11:38:36.428Z",
+    "predecessorPayloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407",
+    "transactionId": "ffb3dc5f-e991-41d6-9e82-7cf490d09d21"
+  },
+  "originalVerification": {
+    "schema": "agentproof.protocol.receipt-verification-result",
+    "schemaVersion": "2.0.0",
+    "cryptographicallyValid": true,
+    "trusted": true,
+    "signerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+    "reason": "trusted",
+    "verifiedClaims": {
+      "receiptId": "5f090511-6ab1-42ee-af9f-fa9988e97ba4",
+      "actionType": "agentproof.repository_patch.v1",
+      "transactionId": "ffb3dc5f-e991-41d6-9e82-7cf490d09d21",
+      "correlationId": "production-canary:39124046639-1",
+      "authorityEnvironment": "production",
+      "policyVersion": "agentproof.repository-patch.v1",
+      "executionState": "executed",
+      "verificationState": "verified",
+      "compensationState": null,
+      "payloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407",
+      "predecessorPayloadDigest": null
+    },
+    "unverifiedTransportMetadata": null,
+    "errors": [],
+    "warnings": []
+  },
+  "successorVerification": {
+    "schema": "agentproof.protocol.receipt-verification-result",
+    "schemaVersion": "2.0.0",
+    "cryptographicallyValid": true,
+    "trusted": true,
+    "signerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+    "reason": "trusted",
+    "verifiedClaims": {
+      "receiptId": "df0eaf47-e695-4ebe-a313-24cf53b72ecc",
+      "actionType": "agentproof.repository_patch.v1",
+      "transactionId": "ffb3dc5f-e991-41d6-9e82-7cf490d09d21",
+      "correlationId": "production-canary:39124046639-1",
+      "authorityEnvironment": "production",
+      "policyVersion": "agentproof.repository-patch.v1",
+      "executionState": "executed",
+      "verificationState": "verified",
+      "compensationState": "compensated",
+      "payloadDigest": "5e29714e9c4b5dc0d601346210dbb410e65d8107e3f87e67ee87ce26d94544ee",
+      "predecessorPayloadDigest": "93a10c0f697add09ea89c0b437326d0f3b75c4d8cc3509405ad8e0ab12d56407"
+    },
+    "unverifiedTransportMetadata": null,
+    "errors": [],
+    "warnings": []
+  },
+  "orphanVerification": {
+    "schema": "agentproof.protocol.receipt-verification-result",
+    "schemaVersion": "2.0.0",
+    "cryptographicallyValid": true,
+    "trusted": false,
+    "signerFingerprint": "sha256:1a0e9ff45192afbce25e695bbb0a7d6443f72ee194bf0353f8ea7f03e3f79c2b",
+    "reason": "broken_predecessor_chain",
+    "verifiedClaims": null,
+    "unverifiedTransportMetadata": null,
+    "errors": [
+      "authenticated_predecessor_missing_or_invalid"
+    ],
+    "warnings": []
+  },
+  "limitations": [
+    "Fresh offline verification of historical signed evidence, not a fresh provider or repository observation.",
+    "Does not attest current Worker deployments, source pins, provider health, signing custody or October release-recovery outcome.",
+    "This local SDK verifier is not an independent OpsTruth decision; no production request was sent."
+  ]
+}

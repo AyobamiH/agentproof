@@ -1,0 +1,286 @@
+{
+  "schema": "agentproof.consumer-closeout-observation.v1",
+  "observedOn": "2026-12-29",
+  "evidenceKind": "maintainer_engineering",
+  "independentAdoptionCredit": 0,
+  "productionAuthorityProven": false,
+  "sourceBase": "0824836cb1774be9568246735cbb0473608134f1",
+  "publishedSource": "a0ee17a70d05bc3c339c0c15be6bb38b4517771a",
+  "publicRelease": {
+    "name": "@oneclicksystems/agentproof",
+    "version": "0.1.0-rc.6",
+    "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+    "integrity": "sha512-+PoO/Q2su6AreygVjMzmeVQEA/+H2/LXVHqNw+ttVh/n+7m0tl52j3JiEm3tj2fo36sJq20mzEhEsnvub8tRFA==",
+    "distTags": {
+      "next": "0.1.0-rc.6",
+      "latest": "0.1.0-rc.5"
+    }
+  },
+  "consumerStartedAt": "2026-12-29T01:49:59.106249Z",
+  "consumerCompletedAt": "2026-12-29T01:50:18.067315Z",
+  "environment": {
+    "platform": "linux",
+    "host": "WSL2 on authorised A5 Pro",
+    "architecture": "x64",
+    "node": "v24.22.2",
+    "credentials": "clean environment, empty Git/npm configuration, fresh npm cache, install scripts disabled"
+  },
+  "cliTiming": {
+    "evidenceKind": "maintainer_engineering",
+    "independentAdoptionCredit": 0,
+    "startedAt": "2026-12-29T01:50:01.215Z",
+    "installedAt": "2026-12-29T01:50:02.244Z",
+    "firstTrustedReceiptAt": "2026-12-29T01:50:03.362Z",
+    "completedAt": "2026-12-29T01:50:03.979Z",
+    "installMs": 1029,
+    "firstTrustedReceiptMs": 2147,
+    "productionAuthorityProven": false
+  },
+  "sdk": {
+    "sdkNode24": {
+      "node": "v24.22.2",
+      "checksPassed": 12,
+      "status": "PASS",
+      "firstTrustedReceiptMs": 511
+    },
+    "sdkNode22_13": {
+      "node": "v22.13.0",
+      "checksPassed": 12,
+      "status": "PASS",
+      "firstTrustedReceiptMs": 444
+    }
+  },
+  "offlineVerification": {
+    "initial": "PASS",
+    "compensationWithPredecessor": "PASS",
+    "compensationWithoutPredecessor": "REJECTED_EXIT_10"
+  },
+  "portability": {
+    "node22.5.0_plainCLI": "FAIL_ERR_UNKNOWN_BUILTIN_MODULE",
+    "node22.5.0_plainSDKImport": "FAIL_ERR_UNKNOWN_BUILTIN_MODULE",
+    "node22.5.0_experimentalSQLiteHelpAndImportOnly": "PASS",
+    "node22.13.0_plainHelpImportAndFullSDK": "PASS",
+    "officialArchives": [
+      {
+        "version": "22.5.0",
+        "archiveUrl": "https://nodejs.org/dist/v22.5.0/node-v22.5.0-linux-x64.tar.xz",
+        "officialShasumsUrl": "https://nodejs.org/dist/v22.5.0/SHASUMS256.txt",
+        "sha256": "1b8b7db45ff5ef9ac82a9d92c276408b0fcfdb44f322360bdb02d156b5442b46",
+        "hashVerified": true
+      },
+      {
+        "version": "22.13.0",
+        "archiveUrl": "https://nodejs.org/dist/v22.13.0/node-v22.13.0-linux-x64.tar.xz",
+        "officialShasumsUrl": "https://nodejs.org/dist/v22.13.0/SHASUMS256.txt",
+        "sha256": "3ff0d57063c33313d73d0bdcebc4c778ad6be948234584694a042c6fe57164f6",
+        "hashVerified": true
+      }
+    ],
+    "unsupportedClaim": "RC6 engine metadata >=22.5.0 overstates flag-free support"
+  },
+  "reliabilityCases": [
+    {
+      "name": "expired-approval",
+      "startedAt": "2026-12-29T01:52:01.226Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "approval_expired",
+        "mutationObserved": false,
+        "state": "prepared"
+      },
+      "completedAt": "2026-12-29T01:52:01.455Z"
+    },
+    {
+      "name": "missing-approval",
+      "startedAt": "2026-12-29T01:52:01.456Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "invalid_document",
+        "mutationObserved": false
+      },
+      "completedAt": "2026-12-29T01:52:01.686Z"
+    },
+    {
+      "name": "prepared-state-drift",
+      "startedAt": "2026-12-29T01:52:01.686Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "execution_failed",
+        "externalChangePreserved": true,
+        "state": "blocked"
+      },
+      "completedAt": "2026-12-29T01:52:01.941Z"
+    },
+    {
+      "name": "postcondition-failure",
+      "startedAt": "2026-12-29T01:52:01.941Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "verification_failed",
+        "reconciliationKind": "status",
+        "state": "failed",
+        "signedSuccessClaimed": false,
+        "mutationOccurred": true
+      },
+      "completedAt": "2026-12-29T01:52:02.426Z"
+    },
+    {
+      "name": "verification-dependency-unavailable",
+      "startedAt": "2026-12-29T01:52:02.426Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "verification_failed",
+        "state": "failed",
+        "signedSuccessClaimed": false
+      },
+      "completedAt": "2026-12-29T01:52:02.887Z"
+    },
+    {
+      "name": "concurrent-same-transaction",
+      "startedAt": "2026-12-29T01:52:02.887Z",
+      "status": "PASS",
+      "observations": {
+        "outcomes": [
+          {
+            "status": "REJECTED",
+            "code": "ERR_SQLITE_ERROR",
+            "exitCode": 2
+          },
+          {
+            "status": "PASS",
+            "kind": "receipt",
+            "exitCode": 0
+          }
+        ],
+        "transactionCount": 1,
+        "approvalConsumptions": 1,
+        "receiptCount": 1,
+        "successfulReceiptDigests": [
+          "aa02958b586a61c2bc4968413baad4de851a1ab806c903d369fc098bca4351c7"
+        ],
+        "reconciledPayloadDigest": "aa02958b586a61c2bc4968413baad4de851a1ab806c903d369fc098bca4351c7"
+      },
+      "completedAt": "2026-12-29T01:52:03.465Z"
+    },
+    {
+      "name": "process-kill-and-restart-reconciliation",
+      "startedAt": "2026-12-29T01:52:03.465Z",
+      "status": "PASS",
+      "observations": {
+        "termination": {
+          "ready": true,
+          "code": null,
+          "signal": "SIGKILL"
+        },
+        "stateAfterRestart": "verified",
+        "payloadDigest": "97e9d58e972568e4f7057897544e1c367b31813a13fdade883dbf118b23c8d8a",
+        "repeatedReadbackIdentical": true,
+        "fileMtimeUnchangedDuringReconciliation": true,
+        "extraExecutionRequested": false
+      },
+      "completedAt": "2026-12-29T01:52:04.142Z"
+    },
+    {
+      "name": "compensation-failure-retains-original-evidence",
+      "startedAt": "2026-12-29T01:52:04.143Z",
+      "status": "PASS",
+      "observations": {
+        "rejection": "compensation_failed",
+        "state": "escalation_required",
+        "unrelatedFilePreserved": true,
+        "approvedFileRestored": true,
+        "compensationSuccessClaimed": false,
+        "originalReceiptUnchanged": true,
+        "reconciliationReturnsHistoricalReceipt": true
+      },
+      "completedAt": "2026-12-29T01:52:04.634Z"
+    }
+  ],
+  "knownPublicRC6Defect": {
+    "layer": "repository-patch-store initialisation",
+    "error": "ERR_SQLITE_ERROR SQLITE_BUSY before existing busy_timeout is configured",
+    "publicApiReproducer": {
+      "startedAt": "2026-12-29T01:58:25.859Z",
+      "evidenceKind": "maintainer_engineering",
+      "independentAdoptionCredit": 0,
+      "node": "v24.22.2",
+      "platform": "linux",
+      "expected": "busy",
+      "status": "PASS",
+      "preparation": "REJECTED",
+      "error": {
+        "code": "ERR_SQLITE_ERROR",
+        "errcode": 5,
+        "message": "database is locked"
+      },
+      "preparationDurationMs": 34,
+      "mutationObserved": false,
+      "completedAt": "2026-12-29T01:58:26.789Z"
+    },
+    "duplicateEffectsObserved": false,
+    "publicReleaseCorrected": false
+  },
+  "unpublishedCorrection": {
+    "releaseState": "UNPUBLISHED_DIRTY_SOURCE_CANDIDATE",
+    "sourceFileSha256": {
+      "src/repository-patch-store.ts": "6fa2f3ab03c9a0689f63dd41f36893fe484b40cf8672f8cd197ce35c323d66ee",
+      "src/test/repository-patch-concurrency.test.ts": "dbcdd9801d6e7b6e1e9193496d6e44d9fd5f17235f5a6510d680c73bc7aa9bd4",
+      "dist/repository-patch-store.js": "34f63a174c5bbfd1961b1b16f258ce6ca0ef6ac0f9d57485d7628e486940b42d"
+    },
+    "candidateTarballSha256": "90c41af49f03f994a6014baa58829bb9c7e3a2af4e3f00d63f59b822c32d5151",
+    "publicApiReproducer": {
+      "startedAt": "2026-12-29T01:58:26.886Z",
+      "evidenceKind": "maintainer_engineering",
+      "independentAdoptionCredit": 0,
+      "node": "v24.22.2",
+      "platform": "linux",
+      "expected": "success",
+      "status": "PASS",
+      "preparation": "PASS",
+      "preparationDurationMs": 936,
+      "payloadDigest": "d9f04c4627baf5934859bc63edab76a4e034be78420e24b274fad55161db9865",
+      "signerFingerprint": "sha256:03f5d96a9ca600e78dc7e3c21576f5e5079e9d1b5e6288384cccbb0eeba99306",
+      "trustedReceipt": true,
+      "independentFileReadback": true,
+      "completedAt": "2026-12-29T01:58:28.190Z"
+    },
+    "focusedNode24TestsPassed": 2,
+    "focusedNode22_13TestsPassed": 2,
+    "reliabilityCasesPassed": 8,
+    "commitPushPublicationPerformed": false
+  },
+  "receiptProjections": [
+    {
+      "kind": "initial",
+      "originalPayloadDigest": "136b0ecc455eec2aee35f613febb7bdadb81f1a7f4a77ce313d7c74b8df95b65",
+      "sourceReceiptSha256": "5aebb1985644ef07d05607b45a17a8646e8b0bdb1cd9d6ec4e9b999718da40d4",
+      "projection": "initial-receipt-projection.json"
+    },
+    {
+      "kind": "compensation_successor",
+      "originalPayloadDigest": "cb5ca1a6def50a93e9283674b8a5fa4918858e39e54a4f3daf585a02727d08f8",
+      "sourceReceiptSha256": "0bdd336eb657857dc7c9f20a29e25d5643ad0b4d7ad7cdb18ce9adacb834aefe",
+      "projection": "compensation_successor-receipt-projection.json"
+    }
+  ],
+  "evidenceHashes": {
+    "consumer-dx-result.json": "035a95ec05f89c790ca776e1fce627b8eb909984c5bee7d2dc2713adb3680d2a",
+    "reliability/summary.json": "2e1007db896517b697dfc9b4b42651d07371d4c65de92651a61815ff724d114e",
+    "concurrency-diagnostic-1/summary.json": "2ce1a33d1a7e0a720c2158d5ea94773d3068caad1ab4d7255609ff67bd3cb2c0",
+    "store-before-regression.json": "ca225f5d9f0968f0fcf5d41d843517514134a467cb7e5dd5c64ab82bef3bd2b9",
+    "store-before-focused-test.log": "b9f18fb4e053983786c107b281fbc733af0abebbb51f6f5a8431eee1120ee73e",
+    "store-after-regression.json": "d404d05ddfbf84710283e0f5595318009acbdcfc777e10a1636d09807cbba66f",
+    "store-after-focused-test.log": "b98ea61e8e5c78ae0c9d35bfbf30f6c3c5131c54113eca0258fd33a45eb71c67",
+    "unpublished-store-candidate/summary.json": "439d957c4e66b0dc5e4bc5c581415796cc2130af44eb5abf2f41a609c6e68773",
+    "unpublished-store-candidate/published-rc6-lock/summary.json": "1d1779cc75f5139f80defb08b3a964a53173aed9d55f95b93fae65ccf5a426d2",
+    "unpublished-store-candidate/candidate-lock/summary.json": "e7ea8ad4d6858d077d7e69aca367a8c57f1b7818ebcb7567762e267011a02f86",
+    "unpublished-store-candidate/reliability/summary.json": "c031b3e5d46bc8aa85f204f565eb7c35f830eca06fbe4a57435a845379f7a793",
+    "unpublished-store-candidate/node22-focused-regression.log": "170d02b239b39ada2fb1660ed9a00d5616813ead35999da91c8971961591ff8b"
+  },
+  "limitations": [
+    "Automated times omit human reading/review; SDK timing begins after install.",
+    "No new native Windows or macOS execution evidence.",
+    "No independent adoption, production provider acceptance, OpsTruth decision or release publication is established by these fixtures.",
+    "Original successful execution receipt can remain verifiable after failed compensation; current status and repository readback govern recovery."
+  ]
+}

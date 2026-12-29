@@ -53,8 +53,14 @@ export class RepositoryPatchStore {
 
   private open() {
     const database = new DatabaseSync(this.databasePath);
-    database.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;");
-    return database;
+    try {
+      // Configure the bounded wait before WAL/schema setup can encounter a lock.
+      database.exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
+      return database;
+    } catch (error) {
+      database.close();
+      throw error;
+    }
   }
 
   async initialize(): Promise<void> {
