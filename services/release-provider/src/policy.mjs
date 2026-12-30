@@ -179,12 +179,18 @@ export class RecoveryReadCredentialsUnavailable extends ReleaseRefusal {
 function recoveryReadHeaders(env, subject) {
   const token = env?.RECOVERY_GITHUB_READ_TOKEN;
   const until = env?.RECOVERY_GITHUB_READ_UNTIL;
-  if (token === undefined && until === undefined) return {};
+  const reader = env?.RECOVERY_APP_READER;
+  if (reader === undefined && token === undefined && until === undefined) return {};
   demand(env.ENABLED === "false" && env.READBACK_RECOVERY_ENABLED === "true" &&
     subject?.owner === "AyobamiH" && subject.repository === "agentproof-release-canary" &&
     subject.repositoryId === 1423718326 && subject.ownerId === 47716486 &&
     subject.releaseId === 416342082 && subject.tagName === "v0.0.0-rc.2026101801",
     "recovery_read_configuration_invalid", 409);
+  if (reader !== undefined) {
+    demand(typeof reader?.fetch === "function" && token === undefined && until === undefined,
+      "recovery_read_configuration_invalid", 409);
+    return {};
+  }
   const cutoff = typeof until === "string" ? Date.parse(until) : NaN;
   const remaining = cutoff - Date.now();
   if (!(typeof token === "string" && /^github_pat_[A-Za-z0-9_]{40,200}$/.test(token) &&
@@ -197,7 +203,10 @@ async function publicGitHubJson(path, endpoint, env, subject) {
   const signal = AbortSignal.timeout(12_000);
   let response;
   try {
-    response = await fetch("https://api.github.com/repos/AyobamiH/agentproof-release-canary" + path, {
+    const reader = env?.RECOVERY_APP_READER;
+    const origin = reader ? "https://agentproof.internal" : "https://api.github.com";
+    const read = reader ? reader.fetch.bind(reader) : fetch;
+    response = await read(origin + "/repos/AyobamiH/agentproof-release-canary" + path, {
       method: "GET", redirect: "manual", cache: "no-store",
       headers: { ...headers, accept: "application/vnd.github+json", "user-agent": "agentproof-separate-release-signer/1.0" }, signal,
     });
@@ -207,7 +216,7 @@ async function publicGitHubJson(path, endpoint, env, subject) {
     const unavailable = new PublicReadbackRefusal(endpoint, response);
     const quota = response.status === 429 || (response.status === 403 &&
       (unavailable.readback.rateLimitRemaining === 0 || unavailable.readback.retryAfterSeconds !== null));
-    if (headers.authorization && [401,403].includes(response.status) && !quota)
+    if ((headers.authorization || env?.RECOVERY_APP_READER) && ([401,403].includes(response.status) || (env?.RECOVERY_APP_READER && response.status === 503)) && !quota)
       throw new RecoveryReadCredentialsUnavailable();
     throw unavailable;
   }

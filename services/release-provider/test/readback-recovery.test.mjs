@@ -498,3 +498,18 @@ test("fetch transport and malformed readback failures cannot claim that signing 
     assert(!JSON.stringify(result).includes("untrusted"));
   }
 });
+
+test("private App reader preserves the canary boundary and cannot fall back", async t => {
+  const calls = [];
+  const reader = {async fetch(url, init) {
+    calls.push(url);
+    assert.equal(init.method, "GET");
+    assert.equal(init.headers.authorization, undefined);
+    return new Response(null, {status:503});
+  }};
+  const env = {ENABLED:"false", READBACK_RECOVERY_ENABLED:"true", RECOVERY_APP_READER:reader};
+  const f = fixture(t);
+  await assert.rejects(publicReleaseReadback(f.request.subject, env), /recovery_read_credentials_unavailable/);
+  await assert.rejects(publicReleaseReadback(f.request.subject, {...env,RECOVERY_GITHUB_READ_TOKEN:"invalid"}), /configuration_invalid/);
+  assert.deepEqual(calls, ["https://agentproof.internal/repos/AyobamiH/agentproof-release-canary"]);
+});
