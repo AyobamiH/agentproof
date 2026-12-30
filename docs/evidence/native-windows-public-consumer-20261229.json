@@ -1,0 +1,1402 @@
+{
+  "schema": "agentproof.native-windows-public-consumer-acceptance.v1",
+  "observedAt": "2026-12-29T02:44:55.342Z",
+  "evidenceKind": "maintainer_engineering",
+  "independentAdoptionCredit": 0,
+  "status": "PASS",
+  "release": {
+    "package": "@oneclicksystems/agentproof",
+    "version": "0.1.0-rc.6",
+    "recordedSource": "a0ee17a70d05bc3c339c0c15be6bb38b4517771a",
+    "tarballUrl": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+    "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+    "bytes": 72720,
+    "registryIntegrity": "sha512-+PoO/Q2su6AreygVjMzmeVQEA/+H2/LXVHqNw+ttVh/n+7m0tl52j3JiEm3tj2fo36sJq20mzEhEsnvub8tRFA==",
+    "npmGitHead": null,
+    "artifactMatchesRecordedRelease": true,
+    "installedExports": {
+      ".": {
+        "types": "./dist/portable.d.ts",
+        "import": "./dist/portable.js"
+      },
+      "./schemas/*": "./schemas/*",
+      "./development-authority": {
+        "types": "./dist/portable-development-authority.d.ts",
+        "import": "./dist/portable-development-authority.js"
+      }
+    },
+    "installedReadmeSha256": "dfc029532d74ba409902e51b3d9425e5f5ecf4d772b71bee35eebbf1cc26fcc7",
+    "installedShimHashes": {
+      "agentproof": "882250fc251f4db8a314176a447777a2cff82faa2e9d4df3be9a9b51ad14e6d5",
+      "agentproof.cmd": "55365f072786d7ace706cfc8c5d740d63d7b5a2e4bbae37b22c9222783a93e02",
+      "agentproof.ps1": "f2f8eedb92905379f301b46baa4f3eb57cc4e11074a82cf39172ff78ae530b8f",
+      "agentproof-dev-authority": "ef24fb4cc857ca9ddb6bfac7be24b0f00496c691a08ce0699df2f170b2b8d0e3",
+      "agentproof-dev-authority.cmd": "6d7f28a2a2a142ec7c6f82c6872e369b23fdd883705c270e7f8f214500d46997",
+      "agentproof-dev-authority.ps1": "dddb5b8b7444d29b5b667b94893d2d48f6598640c3369527beeb7ce2374d93ee"
+    },
+    "importObservation": {
+      "status": "PASS",
+      "platform": "win32",
+      "node": "v24.9.0",
+      "sdkExports": [
+        "AgentProofPortableError",
+        "EXIT_CODES",
+        "PORTABLE_PROTOCOL_VERSION",
+        "RECEIPT_V2_DOMAIN",
+        "RECEIPT_V2_SCHEMA",
+        "RECEIPT_V2_VERSION",
+        "REPOSITORY_PATCH_ACTION",
+        "canonicalDocumentDigest",
+        "compensateRepositoryPatch",
+        "compensateRepositoryPatchWithReceipt",
+        "createApprovalRequest",
+        "executeApprovedTransaction",
+        "getTransactionStatus",
+        "payloadDigestV2",
+        "prepareRepositoryPatch",
+        "reconcileRepositoryPatch",
+        "signatureInputV2",
+        "signingProviderFromPrivateKeyPem",
+        "validateReceiptV2",
+        "verifyReceipt"
+      ],
+      "authorityExports": [
+        "createDevelopmentApprovalDecision",
+        "createDevelopmentKeyPair"
+      ],
+      "schemas": [
+        "agent-proof-error.schema.json",
+        "approval-decision.schema.json",
+        "approval-request.schema.json",
+        "execution-request.schema.json",
+        "prepared-repository-patch.schema.json",
+        "receipt-verification-result.schema.json",
+        "repository-patch-request.schema.json",
+        "signed-receipt.schema.json",
+        "transaction-status.schema.json"
+      ]
+    }
+  },
+  "environment": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.9.0",
+    "nodeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+    "gitExecutable": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "nativeGit": true,
+    "wslUsed": false,
+    "git": "git version 2.51.0.windows.1",
+    "npm": "11.6.0",
+    "windowsVersion": "Microsoft Windows NT 10.0.26300.0",
+    "powerShellVersion": "5.1.26100.9818",
+    "deviceLabel": "WEB",
+    "existingTooling": true
+  },
+  "isolation": {
+    "newPrivatePrefix": true,
+    "freshNpmCache": true,
+    "emptyNpmConfiguration": true,
+    "emptyGlobalGitConfiguration": true,
+    "systemGitConfigurationDisabled": true,
+    "globalInstallation": false,
+    "sourceCheckoutUsed": false,
+    "productionRequests": 0,
+    "privateDirectoryAcl": {
+      "inheritanceDisabled": true,
+      "allowedPrincipals": [
+        "current Windows user",
+        "SYSTEM",
+        "Builtin Administrators"
+      ],
+      "rights": "FullControl"
+    },
+    "a5PriorPartialEvidencePreserved": true
+  },
+  "decisions": {
+    "cleanConsumerInstall": "PASS",
+    "nativeCmdCli": "PASS",
+    "supportedSdkExports": "PASS",
+    "allNineSchemas": "PASS",
+    "cliRepositoryPatchLifecycle": "PASS",
+    "sdkRepositoryPatchLifecycle": "PASS",
+    "exactRetrySameReceipt": "PASS",
+    "statusAndReconciliationInNewProcess": "PASS",
+    "compensationAndSuccessorChain": "PASS",
+    "separateProcessReceiptVerification": "PASS",
+    "orphanSuccessorRejected": "PASS",
+    "developmentAuthorityRejectedByProductionPolicy": "PASS",
+    "productionAuthorityAcceptance": "NOT_CLAIMED",
+    "generalPlatformReadiness": "NOT_CLAIMED"
+  },
+  "timing": {
+    "startedAt": "2026-12-29T02:43:17.211Z",
+    "completedAt": "2026-12-29T02:43:38.485Z",
+    "totalHarnessMs": 21275,
+    "npmInstallCommandMs": 6455,
+    "installCompleteMsFromHarnessStart": 8031,
+    "cliFirstTrustedReceiptMsFromHarnessStart": 14826,
+    "cliFirstTrustedReceiptMsFromCliStart": 6217,
+    "sdkFirstTrustedReceiptMsExcludingInstallation": 2235,
+    "humanReadingAndHarnessAdaptation": "NOT_MEASURED"
+  },
+  "journeys": {
+    "cli": {
+      "status": "PASS",
+      "firstTrustedReceiptMsFromHarnessStart": 14826,
+      "firstTrustedReceiptMsFromCliStart": 6217,
+      "durationMs": 9394,
+      "initialReceiptSha256": "24eb3f5c6e05c4126ba3cd3e6a0879f81a91a386be74eba9eb1a47f7646d7c31",
+      "successorReceiptSha256": "fe3c6d433bce54d879757b45258fa361d61021370d7cd7add4508c7bed74037a",
+      "initialPayloadDigest": "c3ad6f18a5958575c8d3acbb7c64cb58ed57858cc9c4c1fe879a441ba0e91824",
+      "successorPayloadDigest": "293edc6e5426d0cf8fbeff030d44de85e3b20a83067da34ce0fbc838e66216b2",
+      "signerFingerprint": "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+      "retryReceiptIdentical": true,
+      "restartStatusAndReconciliation": "PASS",
+      "compensation": "PASS",
+      "predecessorChain": "TRUSTED",
+      "orphanSuccessor": "REJECTED"
+    },
+    "sdk": {
+      "status": "PASS",
+      "summary": {
+        "schema": "agentproof.rc6-sdk-example.v1",
+        "evidenceKind": "maintainer_engineering",
+        "independentAdoptionCredit": 0,
+        "productionAuthorityProven": false,
+        "startedAt": "2026-12-29T02:43:35.327Z",
+        "completedAt": "2026-12-29T02:43:38.052Z",
+        "platform": "win32",
+        "architecture": "x64",
+        "node": "v24.9.0",
+        "package": {
+          "name": "@oneclicksystems/agentproof",
+          "version": "0.1.0-rc.6"
+        },
+        "artifactByteIdentity": "NOT_CHECKED_BY_EXAMPLE",
+        "checks": [
+          {
+            "name": "disposable_clean_repository",
+            "status": "PASS",
+            "durationMs": 320
+          },
+          {
+            "name": "sdk_prepare",
+            "status": "PASS",
+            "durationMs": 702
+          },
+          {
+            "name": "sdk_approval_request",
+            "status": "PASS",
+            "durationMs": 7
+          },
+          {
+            "name": "inspect_exact_development_request",
+            "status": "PASS",
+            "durationMs": 45
+          },
+          {
+            "name": "separate_development_approval",
+            "status": "PASS",
+            "durationMs": 2
+          },
+          {
+            "name": "development_authority_rejected_by_production_policy",
+            "status": "PASS",
+            "durationMs": 9
+          },
+          {
+            "name": "sdk_execute",
+            "status": "PASS",
+            "durationMs": 965
+          },
+          {
+            "name": "sdk_receipt_verification_and_repository_readback",
+            "status": "PASS",
+            "durationMs": 122
+          },
+          {
+            "name": "same_transaction_retry_returns_identical_receipt",
+            "status": "PASS",
+            "durationMs": 16
+          },
+          {
+            "name": "sdk_status_and_read_only_reconciliation",
+            "status": "PASS",
+            "durationMs": 20
+          },
+          {
+            "name": "sdk_compensation",
+            "status": "PASS",
+            "durationMs": 355
+          },
+          {
+            "name": "sdk_authenticated_successor_and_restored_repository",
+            "status": "PASS",
+            "durationMs": 93
+          }
+        ],
+        "firstTrustedReceiptMs": 2235,
+        "status": "PASS",
+        "limitations": [
+          "Disposable local development authority; the operator controls both development keys.",
+          "Independent repository readback is not independent customer adoption or an OpsTruth decision.",
+          "This example does not simulate process termination, concurrency or a hosted provider.",
+          "State and raw receipts are retained privately; the directory is not automatically removed."
+        ],
+        "receipts": {
+          "initialPayloadDigest": "5ef97925802ad14e9d8a6e258f8854faa743ce29a768c65d956361f30e3ad66d",
+          "successorPayloadDigest": "2e47ebdb5d36aa5efe2dc10a946a5c22789f2d47364e3f76fc69ea569b9aef6c",
+          "predecessorPayloadDigest": "5ef97925802ad14e9d8a6e258f8854faa743ce29a768c65d956361f30e3ad66d",
+          "signerFingerprint": "sha256:e2df6708c90c174ff4e815b6d77056b3d01e728c5e603dc6e5ef7b1f19256721",
+          "initialFileSha256": "09fa2ac5e449851330b299fc9cdc1a5aafaf9e65f6ed486b2280573ada6a3df6",
+          "successorFileSha256": "f7f969a4ba1e6e77dc0c7f533e207528f6a1781f10b0978827027c4015efe8e1"
+        }
+      },
+      "separateProcessReceiptVerification": "PASS",
+      "separateProcessSuccessorVerification": "PASS",
+      "orphanSuccessor": "REJECTED"
+    }
+  },
+  "freshFinalReadback": {
+    "schema": "agentproof.native-windows-evidence-readback.v1",
+    "observedAt": "2026-12-29T02:44:55.342Z",
+    "platform": "win32",
+    "node": "v24.9.0",
+    "gitVersion": "git version 2.51.0.windows.1",
+    "summarySha256": "d19b87d2f5c475c8acacc74c0daf6bf8bd1b39a8eeb63b9beee641fab01b6ab1",
+    "commandLogsVerified": 38,
+    "readbacks": [
+      {
+        "kind": "cli",
+        "protectedFileSha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb",
+        "repositoryClean": true,
+        "branch": "main",
+        "head": "84d6a0e16f74302a6185b35695a89e0d25dacf34",
+        "commands": [
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+              "status",
+              "--porcelain"
+            ],
+            "stdout": ""
+          },
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+              "rev-parse",
+              "HEAD"
+            ],
+            "stdout": "84d6a0e16f74302a6185b35695a89e0d25dacf34\n"
+          },
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+              "branch",
+              "--show-current"
+            ],
+            "stdout": "main\n"
+          }
+        ]
+      },
+      {
+        "kind": "sdk",
+        "protectedFileSha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb",
+        "repositoryClean": true,
+        "branch": "main",
+        "head": "19ed903246880daa0f89bef7ffccc37b2e7a264e",
+        "commands": [
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\sdk\\repository",
+              "status",
+              "--porcelain"
+            ],
+            "stdout": ""
+          },
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\sdk\\repository",
+              "rev-parse",
+              "HEAD"
+            ],
+            "stdout": "19ed903246880daa0f89bef7ffccc37b2e7a264e\n"
+          },
+          {
+            "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+            "args": [
+              "-C",
+              "<PRIVATE_NATIVE_PREFIX>\\sdk\\repository",
+              "branch",
+              "--show-current"
+            ],
+            "stdout": "main\n"
+          }
+        ]
+      }
+    ],
+    "independentAdoptionCredit": 0,
+    "productionAuthorityProven": false
+  },
+  "commands": [
+    {
+      "name": "native-git-version",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "--version"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:17.220Z",
+      "durationMs": 50,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "4da3730b40b406c0459b3eeb08ee0d1177d4aa1ce08c67f2c8162b2544e1616c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 29,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "native-node-sqlite",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "-e",
+        "require('node:sqlite');console.log(JSON.stringify({platform:process.platform,node:process.version,sqlite:true}))"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:17.270Z",
+      "durationMs": 62,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "53271d6f7c512ca307d2ee919b66e9fa51ea0943ed9cda4da740ae2a616e5d2a",
+      "stderrSha256": "f583a23061b0135f200b05202064fc9277ac3d3f0ec649b25aefd317e34b340c",
+      "stdoutBytes": 52,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "native-npm-version",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "--version"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:17.332Z",
+      "durationMs": 769,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "3feff640caf45a44b1f043aee65d8fdfec6379d905d9efc1a2ba8b51a9f23652",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 7,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "clean-offline-install-public-tarball",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "install",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--save-exact",
+        "<PRIVATE_NATIVE_PREFIX>\\public-rc6.tgz"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:18.786Z",
+      "durationMs": 6455,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "260b81283a0da65e0d8dfcf98575e940ede1f863ed00bc5c0ec5bd2f838907e1",
+      "stderrSha256": "7b705e16ac59e41d45461cd4f32f0aa599abb4f888dcdb3e3cf5ae551f188073",
+      "stdoutBytes": 23,
+      "stderrBytes": 211,
+      "status": "PASS"
+    },
+    {
+      "name": "native-public-sdk-and-schema-exports",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "native-supported-imports.mjs"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:25.252Z",
+      "durationMs": 126,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "20dd7664cd8367e69531fb8201b43cbf8b6c03ffb7415db067e62df7c07e77a1",
+      "stderrSha256": "2f14da141b89ddea0ab34349bb84e81695b15de4ed4641a820a67f5a7aac6052",
+      "stdoutBytes": 958,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "native-cli-cmd-shim-help",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' '--help'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "--help"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:25.379Z",
+      "durationMs": 440,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "5c3b17dc69c1f1d3e62b8b776bec41d033b876b78ca6dec50a2d9326a1d873af",
+      "stderrSha256": "796968b27acf9b4e86f7de87686d2c9c93f21eba505b544ecbb2a706a6bdea7d",
+      "stdoutBytes": 837,
+      "stderrBytes": 167,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-init",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "init",
+        "-b",
+        "main",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:25.820Z",
+      "durationMs": 113,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "d19e585769ed28bf23ff277bd4145bd44bf6bb3d1104fb2aa392ec9a9e5a61a2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 155,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-local-email",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "config",
+        "user.email",
+        "agentproof@example.invalid"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:25.933Z",
+      "durationMs": 84,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-local-name",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "config",
+        "user.name",
+        "AgentProof native Windows acceptance"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.018Z",
+      "durationMs": 73,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-add",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "add",
+        "protected.txt"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.092Z",
+      "durationMs": 95,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-baseline",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-m",
+        "disposable baseline"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.188Z",
+      "durationMs": 184,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "3681a7e705e1de3c0980c8c0e1849001810555f8f7cf8c5276d1b50abe95798b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 115,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-baseline-head",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "rev-parse",
+        "HEAD"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.372Z",
+      "durationMs": 78,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "03f1aadf06d22afccf277e0576e104654ccdfd36f8b5465b50e63e22d252dfff",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-clean-before",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "status",
+        "--porcelain"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.450Z",
+      "durationMs": 79,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-prepare",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'prepare' 'repository-patch' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\request.json'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "prepare",
+        "repository-patch",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\request.json"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:26.531Z",
+      "durationMs": 1303,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "021ad4ccf787f66885b7307eba24c41ef9ce8c367852c186f1c9c01739ee0330",
+      "stderrSha256": "b10bd5e43448b15a032024bda59300c7c2084474b5a1efa53a76511ca779789a",
+      "stdoutBytes": 659,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-approval-request",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'approval-request' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\prepared.json' '--expires-at' '2026-12-29T02:53:27.835Z' '--nonce' '4bf47385-9519-4fbc-b431-81e1a60060ec'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "approval-request",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\prepared.json",
+        "--expires-at",
+        "2026-12-29T02:53:27.835Z",
+        "--nonce",
+        "4bf47385-9519-4fbc-b431-81e1a60060ec"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:27.835Z",
+      "durationMs": 529,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "dfeb0cd1d72325141daf4f0592c97252f780165d46a89a15360be3216d95f193",
+      "stderrSha256": "d0a89e1223ab2be837a9f5de602da7ec49edac21d47a8862c534fc555a7b2241",
+      "stdoutBytes": 1742,
+      "stderrBytes": 168,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-development-authority-key",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd' '--development' 'keygen' '--private-key-output' '<PRIVATE_NATIVE_PREFIX>\\cli\\authority.pem'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd",
+        "--development",
+        "keygen",
+        "--private-key-output",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\authority.pem"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:28.368Z",
+      "durationMs": 544,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "9799488d3a048189a7941969adf2720a2e957e16f04968a0429f8277f2248e57",
+      "stderrSha256": "951864880d7bce24101526dd658af6cf2a61145a52083c7ab297c80a9b76fea9",
+      "stdoutBytes": 402,
+      "stderrBytes": 168,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-development-approval",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd' '--development' 'decide' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\approval-request.json' '--private-key' '<PRIVATE_NATIVE_PREFIX>\\cli\\authority.pem' '--decision' 'approved' '--issuer' 'native-windows-development-authority'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd",
+        "--development",
+        "decide",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\approval-request.json",
+        "--private-key",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\authority.pem",
+        "--decision",
+        "approved",
+        "--issuer",
+        "native-windows-development-authority"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:28.913Z",
+      "durationMs": 480,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "39e475dae41fd00e41f63d5d8fd2866b9e0214bc1556bfbb6a2158fe513c89a3",
+      "stderrSha256": "e9adaa4db17e1aadd3825b6f088c76c5ff477bbdfa6bc6b7e5f18746b9f774bd",
+      "stdoutBytes": 2758,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-separate-receipt-key",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd' '--development' 'keygen' '--private-key-output' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof-dev-authority.cmd",
+        "--development",
+        "keygen",
+        "--private-key-output",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:29.393Z",
+      "durationMs": 440,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "1078aad822ad1cf39ae8a123d8cf994e631637689ab93109eb27f6af05f4f12d",
+      "stderrSha256": "663ba6dc0f70e52530e9f79a00dcbeaf299172c7f21b9994c3ac9025d898810f",
+      "stdoutBytes": 402,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-execute",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'execute' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\execution.json' '--receipt-key' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "execute",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\execution.json",
+        "--receipt-key",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:29.839Z",
+      "durationMs": 1466,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "24eb3f5c6e05c4126ba3cd3e6a0879f81a91a386be74eba9eb1a47f7646d7c31",
+      "stderrSha256": "47120aa0477cd7d461e0bdc49934988fb9c8183372eb742f832f7ea6775d3a3c",
+      "stdoutBytes": 6251,
+      "stderrBytes": 168,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-verify-initial",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'verify-receipt' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.json' '--trust-fingerprint' 'sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259' '--required-authority-environment' 'development'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "verify-receipt",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.json",
+        "--trust-fingerprint",
+        "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+        "--required-authority-environment",
+        "development"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:31.305Z",
+      "durationMs": 475,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "de7d1cf85515f9e5f2faf72c4769a82a295bccfe9c75a310329017876a55eb41",
+      "stderrSha256": "0867f331e061ca1b529f865986eaa63166c80dd99a5dea96d949eed6d289cdce",
+      "stdoutBytes": 834,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-head-after",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "rev-parse",
+        "HEAD"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:31.783Z",
+      "durationMs": 62,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "03f1aadf06d22afccf277e0576e104654ccdfd36f8b5465b50e63e22d252dfff",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-branch-after",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "branch",
+        "--show-current"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:31.845Z",
+      "durationMs": 61,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 5,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-paths-after",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "diff",
+        "--name-only"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:31.906Z",
+      "durationMs": 70,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "5b9dbfa9e3805b0a9c2d4bf666fe553741d8d9a99b8c7e195d2a920097dc3476",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 14,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-untracked-after",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:31.976Z",
+      "durationMs": 60,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-repeat-execute-new-process",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'execute' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\execution.json' '--receipt-key' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "execute",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\execution.json",
+        "--receipt-key",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:32.037Z",
+      "durationMs": 461,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "24eb3f5c6e05c4126ba3cd3e6a0879f81a91a386be74eba9eb1a47f7646d7c31",
+      "stderrSha256": "0a0bf9737b9d6f00b5564c50c81b3575cc7b794fa6c181d11390aaff8c8b6a25",
+      "stdoutBytes": 6251,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-status-new-process",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'status' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "status",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:32.503Z",
+      "durationMs": 470,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "1c21ccf68f88d03906a89425c2390110e757b9d97f19015a8d919434e66dce8e",
+      "stderrSha256": "d1d62f111c7e69e6bf7b4fc139beef4bdd406da98d15c23763d7386ede28dfad",
+      "stdoutBytes": 311,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-reconcile-new-process",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'reconcile' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\reconciliation-query.json' '--receipt-key' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "reconcile",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\reconciliation-query.json",
+        "--receipt-key",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:32.974Z",
+      "durationMs": 440,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "24eb3f5c6e05c4126ba3cd3e6a0879f81a91a386be74eba9eb1a47f7646d7c31",
+      "stderrSha256": "e72c9b41bb22d0fa90ea8d7e995968b324140c94b12b0837e651893380274718",
+      "stdoutBytes": 6251,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-compensate",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'compensate' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json' '--receipt-key' '<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem' '--trust-fingerprint' 'sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259' '--authority-environment' 'development'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "compensate",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json",
+        "--receipt-key",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.pem",
+        "--trust-fingerprint",
+        "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+        "--authority-environment",
+        "development"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:33.418Z",
+      "durationMs": 850,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "fe3c6d433bce54d879757b45258fa361d61021370d7cd7add4508c7bed74037a",
+      "stderrSha256": "833adfaf670e046ddf791f0433e9c3f0de446c01dd23e54fa80ba8d9456bb3c1",
+      "stdoutBytes": 6455,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-offline-original-separate-process",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.json",
+        "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+        "development"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.269Z",
+      "durationMs": 129,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "96f5e038e152c6871303d77fa19b74c9321758fd77624e1df301dfaf053f5001",
+      "stderrSha256": "cfd51a45bdf9e45947e79ca53da98d24a33e2741a8d266a6b66fb94b1b50c702",
+      "stdoutBytes": 944,
+      "stderrBytes": 168,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-offline-successor-separate-process",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\compensation-receipt.json",
+        "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+        "development",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\receipt.json"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.398Z",
+      "durationMs": 132,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "26f6963d954df931484b2cc8d9d591bbf1db8acd135f03cccb4f77b8ed3cf2fa",
+      "stderrSha256": "298dd4e7a0c91bbd7a5398b8b72f0bb2f4ca1c0a84f5812e9af91defacbcb490",
+      "stdoutBytes": 1015,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-orphan-successor-rejected",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\compensation-receipt.json",
+        "sha256:af223e1719a8ebe8906ab56938c040e332928454cda28ffbace0459b87e1c259",
+        "development"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.530Z",
+      "durationMs": 130,
+      "exitCode": 10,
+      "expectedExitCode": 10,
+      "errorCode": null,
+      "stdoutSha256": "3a8c91d1dcbde999301a829a55bcf3a0518e8ffb0adc50625a526f5b6a7a8233",
+      "stderrSha256": "5a378e1db461c309938fe5c7ecb676df06b3b7d69df4252d86ee4dde23f23a79",
+      "stdoutBytes": 439,
+      "stderrBytes": 168,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-clean-final",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "status",
+        "--porcelain"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.662Z",
+      "durationMs": 65,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-git-head-final",
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "args": [
+        "-C",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\repository",
+        "rev-parse",
+        "HEAD"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.728Z",
+      "durationMs": 55,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "03f1aadf06d22afccf277e0576e104654ccdfd36f8b5465b50e63e22d252dfff",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "cli-status-after-compensation",
+      "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "& '<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd' 'status' '--input' '<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json'; exit $LASTEXITCODE"
+      ],
+      "logicalCommand": [
+        "<PRIVATE_NATIVE_PREFIX>\\consumer\\node_modules\\.bin\\agentproof.cmd",
+        "status",
+        "--input",
+        "<PRIVATE_NATIVE_PREFIX>\\cli\\status-query.json"
+      ],
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:34.783Z",
+      "durationMs": 425,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "3128201cf831854ae029400ffa4fa4e9ac064218a7200bd659d80290b99f0296",
+      "stderrSha256": "c27e10d440263da355f38ceadae54f81c1a442b0015e02e0db3dfd766fbdd078",
+      "stdoutBytes": 314,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-full-public-example",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-sdk-first-use.mjs",
+        "--development",
+        "--output",
+        "<PRIVATE_NATIVE_PREFIX>\\sdk"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:35.216Z",
+      "durationMs": 2847,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "14b612c5b36ec64f22e497705c204c9f0de4c999eda660fdbc6c0ff3adb319d5",
+      "stderrSha256": "041e91d2b4f4e63f64ce33f1b6c3aafac030f35c98d9cf921a8072ac9e07c4a6",
+      "stdoutBytes": 2867,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-offline-initial",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\sdk\\receipt.json",
+        "sha256:e2df6708c90c174ff4e815b6d77056b3d01e728c5e603dc6e5ef7b1f19256721",
+        "development"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:38.065Z",
+      "durationMs": 131,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "7aa8ae959c5dd2adf81356e0a6c03fcf366e59688e47b4460940511e76c8fc92",
+      "stderrSha256": "7910dbd530c4df7cddfb0ca1ce27fd47336437cec6525e488c2f00c53708223a",
+      "stdoutBytes": 933,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-offline-successor",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\sdk\\compensation-receipt.json",
+        "sha256:e2df6708c90c174ff4e815b6d77056b3d01e728c5e603dc6e5ef7b1f19256721",
+        "development",
+        "<PRIVATE_NATIVE_PREFIX>\\sdk\\receipt.json"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:38.197Z",
+      "durationMs": 145,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "errorCode": null,
+      "stdoutSha256": "5e063441578e137bb92d63c06f8a527c11c0cae3f4250a7687fdaa141029357f",
+      "stderrSha256": "ddd62dff0891208cdddcf558b436aef0d7411bd7ff32bbbdec4e0ad741f2e3d0",
+      "stdoutBytes": 1004,
+      "stderrBytes": 169,
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-orphan-successor-rejected",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "rc6-verify-receipts.mjs",
+        "<PRIVATE_NATIVE_PREFIX>\\sdk\\compensation-receipt.json",
+        "sha256:e2df6708c90c174ff4e815b6d77056b3d01e728c5e603dc6e5ef7b1f19256721",
+        "development"
+      ],
+      "logicalCommand": null,
+      "cwd": "<PRIVATE_NATIVE_PREFIX>\\consumer",
+      "startedAt": "2026-12-29T02:43:38.343Z",
+      "durationMs": 142,
+      "exitCode": 10,
+      "expectedExitCode": 10,
+      "errorCode": null,
+      "stdoutSha256": "65c73f112f47d29790174ae4514b11c5ca08b7586dfbccc9a284e1479862fe71",
+      "stderrSha256": "f1cc48f5df77d863c9be0d6a96a6872199cebaea69870a0fcd53a49513a3d55d",
+      "stdoutBytes": 439,
+      "stderrBytes": 169,
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "name": "public_get",
+      "url": "https://registry.npmjs.org/@oneclicksystems%2fagentproof/0.1.0-rc.6",
+      "method": "GET",
+      "status": "PASS",
+      "httpStatus": 200,
+      "bytes": 2933,
+      "sha256": "3d8853e1abfc0d08928f9a4f1672b22bd4a346b1ce685236c66f63a3b1e92aca",
+      "durationMs": 364
+    },
+    {
+      "name": "public_get",
+      "url": "https://registry.npmjs.org/@oneclicksystems/agentproof/-/agentproof-0.1.0-rc.6.tgz",
+      "method": "GET",
+      "status": "PASS",
+      "httpStatus": 200,
+      "bytes": 72720,
+      "sha256": "f9dd7eb65f5809c69584624272c0c7dc13a84209c4a2daee338dfee43f5050ca",
+      "durationMs": 313
+    },
+    {
+      "name": "cli_inspect_exact_prepared_request",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "name": "cli_independent_file_and_git_readback",
+      "status": "PASS",
+      "durationMs": 255
+    },
+    {
+      "name": "cli_compensation_restores_exact_original_repository",
+      "status": "PASS",
+      "durationMs": 122
+    }
+  ],
+  "originalEvidence": {
+    "summarySha256": "d19b87d2f5c475c8acacc74c0daf6bf8bd1b39a8eeb63b9beee641fab01b6ab1",
+    "independentReadbackSha256": "508289a98afd35f98cc64206896cd0256c35a496bf822c21e6bdddc148dc6da5",
+    "harnessSha256": "20d41e141b2c4cddf419640c7934a43f6778f1d3c5d31fc8eed9229f955eabb6",
+    "sdkExampleSha256": "68c2374b62d403b2e7db8d2b73f96202ffa7199f3aa547c9a40a4ff2b76e7daa",
+    "offlineVerifierExampleSha256": "618848c9d049b36cf41fe75d3eaae31108493ec67ade3e229ad6d3b931ff6978",
+    "fileCountVerifiedOnTransfer": 100,
+    "commandStdoutAndStderrHashPairsVerified": 38,
+    "privateKeysIncluded": false
+  },
+  "receiptProjections": {
+    "cliInitial": {
+      "schema": "agentproof.redacted-receipt-projection.v1",
+      "cryptographicallyVerifiableProjection": false,
+      "originalPayloadDigest": "c3ad6f18a5958575c8d3acbb7c64cb58ed57858cc9c4c1fe879a441ba0e91824",
+      "transactionId": "ce747cb2-29e0-4b0b-bb37-92ca0d4ac2d2",
+      "predecessorPayloadDigest": null,
+      "verificationState": "verified",
+      "compensationState": null,
+      "verification": {
+        "trusted": true,
+        "cryptographicallyValid": true,
+        "verifiedClaims": {
+          "receiptId": "25b32391-2942-4528-8cf6-164db1e39abd",
+          "actionType": "agentproof.repository_patch.v1",
+          "transactionId": "ce747cb2-29e0-4b0b-bb37-92ca0d4ac2d2",
+          "correlationId": "native-windows-cli-6cf8a284-916e-49a6-bec5-186f39983d6b",
+          "authorityEnvironment": "development",
+          "policyVersion": "agentproof.repository-patch.v1",
+          "executionState": "executed",
+          "verificationState": "verified",
+          "compensationState": null,
+          "payloadDigest": "c3ad6f18a5958575c8d3acbb7c64cb58ed57858cc9c4c1fe879a441ba0e91824",
+          "predecessorPayloadDigest": null
+        }
+      },
+      "note": "Explanatory projection; original signed receipt retained privately and verified unchanged."
+    },
+    "cliCompensationSuccessor": {
+      "schema": "agentproof.redacted-receipt-projection.v1",
+      "cryptographicallyVerifiableProjection": false,
+      "originalPayloadDigest": "293edc6e5426d0cf8fbeff030d44de85e3b20a83067da34ce0fbc838e66216b2",
+      "transactionId": "ce747cb2-29e0-4b0b-bb37-92ca0d4ac2d2",
+      "predecessorPayloadDigest": "c3ad6f18a5958575c8d3acbb7c64cb58ed57858cc9c4c1fe879a441ba0e91824",
+      "verificationState": "verified",
+      "compensationState": "compensated",
+      "verification": {
+        "trusted": true,
+        "cryptographicallyValid": true,
+        "verifiedClaims": {
+          "receiptId": "37263c2d-4019-44e1-9a45-c590eb8b78fd",
+          "actionType": "agentproof.repository_patch.v1",
+          "transactionId": "ce747cb2-29e0-4b0b-bb37-92ca0d4ac2d2",
+          "correlationId": "native-windows-cli-6cf8a284-916e-49a6-bec5-186f39983d6b",
+          "authorityEnvironment": "development",
+          "policyVersion": "agentproof.repository-patch.v1",
+          "executionState": "executed",
+          "verificationState": "verified",
+          "compensationState": "compensated",
+          "payloadDigest": "293edc6e5426d0cf8fbeff030d44de85e3b20a83067da34ce0fbc838e66216b2",
+          "predecessorPayloadDigest": "c3ad6f18a5958575c8d3acbb7c64cb58ed57858cc9c4c1fe879a441ba0e91824"
+        }
+      },
+      "note": "Explanatory projection; original signed receipt retained privately and verified unchanged."
+    }
+  },
+  "onboarding": {
+    "maintainerAssistance": "The published POSIX CLI sequence was translated into native PowerShell .cmd calls; the public SDK and offline-verifier examples ran unchanged. No package code was changed.",
+    "trustBoundaryComprehension": "Operator understood the distinction between development approval, receipt trust, actual repository readback and production authority.",
+    "independentParticipant": false
+  },
+  "limitations": [
+    "One native Windows x64 environment and one existing Node/Git toolchain, not a complete OS/runtime matrix.",
+    "Operator-controlled disposable development keys, not independent production authority or key custody.",
+    "Automated engineering timings exclude human learning and review; independent adoption credit is zero.",
+    "No concurrent execution or abrupt process termination is introduced by this acceptance harness.",
+    "RC6 CLI has no predecessor-chain option; successor verification uses the published SDK in a separate process.",
+    "The npm version metadata has no gitHead; source identity is the recorded release source whose recorded tarball hash matches this fresh download.",
+    "This report redacts the private Windows prefix in command arguments. Hashes refer to unchanged original logs retained in the private evidence bundle.",
+    "Native CLI documentation still needs a Windows-specific presentation; this engineering harness is not evidence of unaided novice onboarding."
+  ]
+}

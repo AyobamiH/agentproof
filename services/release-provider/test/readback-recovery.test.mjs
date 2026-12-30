@@ -4,7 +4,7 @@ import { generateKeyPairSync, randomUUID, sign } from "node:crypto";
 import { digest, stableJson } from "../../../dist/hash.js";
 import { publicKeyFingerprint } from "../../../dist/signer.js";
 import { verifyReleaseReceiptV2 } from "../../../dist/release-v1-receipt.js";
-import { decision, reservationEvidence, signCompletion, validateCompletion, policy }
+import { publicReleaseReadback, decision, reservationEvidence, signCompletion, validateCompletion, policy }
   from "../src/policy.mjs";
 import { recoveryPolicy } from "../src/recovery.mjs";
 import { observeReadbackRecovery, signReadbackRecovery, validateReadbackObservation,
@@ -81,7 +81,8 @@ function fixture(t, opts = {}) {
   s.RECEIPT_LEDGER = namespace(sStorage, s, ReleaseReceiptLedger);
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, init) => {
-    assert.equal(init.method, "GET"); assert.equal(init.headers.authorization, undefined);
+    assert.equal(init.method, "GET"); assert.equal(init.headers.authorization, opts.expectedAuth);
+    assert.equal(new URL(url).origin, "https://api.github.com");
     assert.equal(init.redirect, "manual"); assert.ok(init.signal instanceof AbortSignal);
     const path = new URL(url).pathname; calls.push(path);
     if (opts.unavailable) return new Response("secret upstream body", { status: 429,
@@ -328,4 +329,172 @@ test("receipt lookup distinguishes an unavailable ledger from a confirmed absenc
   assert.deepEqual(await recoveryRpc(f.s, "receipt", input), { state: "absent", receipt: null });
   assert.equal(f.sStorage.kv.get("receipt"), undefined);
   assert.equal(f.calls.length, 0);
+});
+
+test("private recovery may read the exact public release using separate expiring credentials",async t => {
+  const f = fixture(t);
+  const configure = (env, label) => {
+    env.RECOVERY_GITHUB_READ_TOKEN = "github_"+"pat_"+label.repeat(40);
+    env.RECOVERY_GITHUB_READ_UNTIL = new Date(Date.now()+3600000).toISOString();
+    f.opts.expectedAuth = "Bearer "+env.RECOVERY_GITHUB_READ_TOKEN;
+  };
+  configure(f.a,"a");
+  const recovered = await recoveryRpc(f.a,"observe",f.input);
+  assert.equal(recovered.state,"verified");
+  configure(f.s,"b");
+  const {request,completion,observation} = recovered;
+  const signed = await recoveryRpc(f.s,"sign",{request,completion,observation});
+  assert.equal(signed.state,"signed");
+  assert.equal(f.calls.length,6);
+  for (const env of [f.a,f.s]) assert(!JSON.stringify([recovered,signed,f.record]).includes(env.RECOVERY_GITHUB_READ_TOKEN));
+});
+
+test("expired, partial, broad CLI or mixed execution configuration fails before any read",async t => {
+  const f = fixture(t);
+  const token = "github_"+"pat_"+"a".repeat(40);
+  for (const [value,offset,enabled] of [[token,-1,"false"],[token,90000000,"false"],
+    [undefined,60000,"false"],["gh"+"o_"+"x".repeat(40),60000,"false"],[token,60000,"true"]]) {
+    Object.assign(f.a,{RECOVERY_GITHUB_READ_TOKEN:value,RECOVERY_GITHUB_READ_UNTIL:new Date(Date.now()+offset).toISOString(),ENABLED:enabled});
+    const result=await recoveryRpc(f.a,"observe",f.input);
+    assert.equal(result.state,"BLOCKED");
+    assert.equal(result.reasonCode,enabled === "true" ? "recovery_read_configuration_invalid" : "recovery_read_credentials_unavailable");
+    assert.equal(result.status,enabled === "true" ? 409 : 503);
+    assert(!JSON.stringify(result).includes(token));
+    assert.equal(f.calls.length,0);
+  }
+});
+
+test("authenticated reads reject alternate paths and never follow redirects or retry anonymously",async t => {
+  const f = fixture(t), token="github_"+"pat_"+"c".repeat(40);
+  Object.assign(f.a,{RECOVERY_GITHUB_READ_TOKEN:token,
+    RECOVERY_GITHUB_READ_UNTIL:new Date(Date.now()+60000).toISOString()});
+  for (const change of [{releaseId:1},{tagName:"../other"},{repository:"other"},{ownerId:1}])
+    await assert.rejects(publicReleaseReadback({...f.request.subject,...change},f.a),/recovery_read_configuration_invalid/);
+  assert.equal(f.calls.length,0);
+  let requests=0;
+  t.mock.method(globalThis,"fetch",async (url,init) => {
+    assert.equal(url,"https://api.github.com/repos/AyobamiH/agentproof-release-canary");
+    assert.equal(init.method,"GET");
+    assert.equal(init.redirect,"manual");
+    assert.equal(init.headers.authorization,"Bearer "+token);
+    requests++;
+    return new Response(token,{status:302,headers:{location:"https://example.invalid/"}});
+  });
+  const result=await recoveryRpc(f.a,"observe",f.input);
+  assert.equal(result.state,"BLOCKED");assert.equal(requests,1);
+  assert(!JSON.stringify(result).includes(token));
+});
+
+
+test("read credential use cutoff requires canonical UTC without making an outbound request",async t => {
+  const f = fixture(t), token = "github_"+"pat_"+"d".repeat(40);
+  const canonical = new Date(Date.now()+60000).toISOString();
+  for (const until of [canonical.replace("Z","+00:00"),canonical.slice(0,-1),"not-a-timestamp",null]) {
+    Object.assign(f.a,{RECOVERY_GITHUB_READ_TOKEN:token,RECOVERY_GITHUB_READ_UNTIL:until});
+    const result = await recoveryRpc(f.a,"observe",f.input);
+    assert.equal(result.state,"BLOCKED");
+    assert.equal(result.reasonCode,"recovery_read_credentials_unavailable");
+    assert.equal(result.status,503);
+    assert.equal(f.calls.length,0);
+    assert(!JSON.stringify(result).includes(token));
+  }
+});
+
+test("a private pre-signing credential refusal is bound to the exact input and writes no receipt",async t => {
+  const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input);
+  const body={request:recovered.request,completion:recovered.completion,observation:recovered.observation};
+  Object.assign(f.s,{RECOVERY_GITHUB_READ_TOKEN:"github_"+"pat_"+"r".repeat(40),
+    RECOVERY_GITHUB_READ_UNTIL:new Date(Date.now()-1).toISOString()});
+  let signingKeyReads=0,receiptWrites=0;
+  Object.defineProperty(f.s,"SIGNING_PRIVATE_KEY_PEM",{get(){signingKeyReads++;throw Error("must_not_sign");}});
+  const put=f.sStorage.kv.put;
+  f.sStorage.kv.put=(...args)=>{receiptWrites++;return put(...args);};
+  const refusal=await recoveryRpc(f.s,"sign",body);
+  assert.deepEqual(refusal,{state:"BLOCKED",signed:false,reasonCode:"recovery_read_credentials_unavailable",status:503,
+    signingEffect:{schema:"agentproof.release-signing-not-started.v1",state:"NOT_STARTED",
+      requestDigest:digest(body.request),completionDigest:digest(body.completion),observationDigest:digest(body.observation)}});
+  assert.equal(signingKeyReads,0);assert.equal(receiptWrites,0);assert.equal(f.sStorage.kv.get("receipt"),undefined);
+  assert.equal(f.calls.length,3);assert.deepEqual(f.aStorage.kv.get("release"),f.record);
+  assert(!JSON.stringify(refusal).includes(f.s.RECOVERY_GITHUB_READ_TOKEN));
+  Object.assign(f.a,{RECOVERY_GITHUB_READ_TOKEN:f.s.RECOVERY_GITHUB_READ_TOKEN,
+    RECOVERY_GITHUB_READ_UNTIL:f.s.RECOVERY_GITHUB_READ_UNTIL});
+  assert.equal((await recoveryRpc(f.a,"observe",f.input)).signingEffect,undefined);
+});
+
+test("typed credential and HTTP readback refusals prove no signing and preserve bounded quota diagnostics",async t => {
+  for (const [status,headers,known] of [[401,{},true],[403,{},true],
+    [403,{"x-ratelimit-remaining":"0","x-ratelimit-reset":"1798518000"},false],
+    [403,{"retry-after":"7200"},false],[429,{"retry-after":"7200"},false],[503,{},false]]) {
+    const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input);
+    Object.assign(f.s,{RECOVERY_GITHUB_READ_TOKEN:"github_"+"pat_"+"r".repeat(40),
+      RECOVERY_GITHUB_READ_UNTIL:new Date(Date.now()+60000).toISOString()});
+    let signingKeyReads=0,reads=0,cancelled=false;
+    Object.defineProperty(f.s,"SIGNING_PRIVATE_KEY_PEM",{get(){signingKeyReads++;throw Error("must_not_sign");}});
+    t.mock.method(globalThis,"fetch",async(url,init)=>{
+      reads++;assert.equal(new URL(url).origin,"https://api.github.com");
+      assert.equal(init.method,"GET");assert.equal(init.headers.authorization,"Bearer "+f.s.RECOVERY_GITHUB_READ_TOKEN);
+      return new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(f.s.RECOVERY_GITHUB_READ_TOKEN));},
+        cancel(){cancelled=true;}}),{status,headers});
+    });
+    const result=await recoveryRpc(f.s,"sign",{request:recovered.request,completion:recovered.completion,
+      observation:recovered.observation});
+    assert.equal(result.reasonCode,known ? "recovery_read_credentials_unavailable" : "public_readback_unavailable");
+    assert.equal(result.signingEffect.state,"NOT_STARTED");assert.equal(result.status,503);
+    if (!known) assert.equal(result.diagnostic.upstreamStatus,status);
+    assert.equal(reads,1);assert.equal(signingKeyReads,0);assert.equal(cancelled,true);
+    assert.equal(f.sStorage.kv.get("receipt"),undefined);
+    assert(!JSON.stringify(result).includes(f.s.RECOVERY_GITHUB_READ_TOKEN));
+  }
+});
+
+test("expiry between reads is a genuine pre-effect refusal and later private rotation signs the original evidence",async t => {
+  const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input), now=Date.now();
+  let clock=now;t.mock.method(Date,"now",()=>clock);
+  const token="github_"+"pat_"+"t".repeat(40);
+  Object.assign(f.s,{RECOVERY_GITHUB_READ_TOKEN:token,RECOVERY_GITHUB_READ_UNTIL:new Date(now+1000).toISOString()});
+  f.opts.expectedAuth="Bearer "+token;f.opts.onRead=count=>{if(count===4)clock=now+1001;};
+  const body={request:recovered.request,completion:recovered.completion,observation:recovered.observation};
+  const rejected=await recoveryRpc(f.s,"sign",body);
+  assert.equal(rejected.signingEffect.state,"NOT_STARTED");assert.equal(f.calls.length,4);
+  assert.equal(f.sStorage.kv.get("receipt"),undefined);
+  f.s.RECOVERY_GITHUB_READ_UNTIL=new Date(clock+60000).toISOString();
+  const signed=await recoveryRpc(f.s,"sign",body);
+  assert.equal(signed.state,"signed");assert.equal(f.calls.length,7);
+  assert.equal(signed.receipt.payload.verifiedAt,f.record.verifiedAt);
+  assert.equal(verifyReleaseReceiptV2(signed.receipt,policy(f.s,f.request.subject)).trusted,true);
+  assert.deepEqual(f.aStorage.kv.get("release"),f.record);
+});
+
+test("a signer failure after verification never claims that signing was not started",async t => {
+  const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input);
+  f.s.SIGNING_PRIVATE_KEY_PEM="invalid";
+  const result=await recoveryRpc(f.s,"sign",{request:recovered.request,completion:recovered.completion,
+    observation:recovered.observation});
+  assert.equal(result.reasonCode,"signing_key_inconsistent");assert.equal(result.signingEffect,undefined);
+  assert.equal(f.calls.length,6);assert.equal(f.sStorage.kv.get("receipt"),undefined);
+});
+
+test("an existing receipt is returned unchanged despite later credential expiry",async t => {
+  const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input);
+  const body={request:recovered.request,completion:recovered.completion,observation:recovered.observation};
+  const signed=await recoveryRpc(f.s,"sign",body);
+  Object.assign(f.s,{RECOVERY_GITHUB_READ_TOKEN:"github_"+"pat_"+"v".repeat(40),
+    RECOVERY_GITHUB_READ_UNTIL:new Date(Date.now()-1).toISOString()});
+  assert.deepEqual(await recoveryRpc(f.s,"sign",body),signed);assert.equal(f.calls.length,6);
+});
+
+test("fetch transport and malformed readback failures cannot claim that signing never began",async t => {
+  for (const transport of [true,false]) {
+    const f=fixture(t), recovered=await recoveryRpc(f.a,"observe",f.input);
+    t.mock.method(globalThis,"fetch",async()=>{
+      if (transport) throw Error("untrusted transport detail");
+      return new Response("invalid JSON and untrusted body");
+    });
+    const result=await recoveryRpc(f.s,"sign",{request:recovered.request,completion:recovered.completion,
+      observation:recovered.observation});
+    assert.equal(result.signingEffect,undefined);
+    assert.equal(result.reasonCode,transport ? "public_readback_transport_unavailable" : "invalid_json");
+    assert.equal(f.sStorage.kv.get("receipt"),undefined);
+    assert(!JSON.stringify(result).includes("untrusted"));
+  }
 });

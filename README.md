@@ -17,7 +17,7 @@ For critical review of when a signed execution record becomes independently obse
 - Node.js 22.13 or newer on the 22.x line, or Node.js 24 or newer (`^22.13.0 || >=24.0.0`)
 - ESM
 - Git and a local filesystem
-- Linux, macOS, or WSL2; native Windows is not yet validated
+- Linux/WSL2 and native Windows consumer evidence; genuine macOS source CI. See [tested environments](docs/CURRENT-STATUS.md) and the [PowerShell guide](docs/adoption/NATIVE-WINDOWS.md).
 
 Use a maintained Node 24 release for the first-use guide. The immutable RC6 package
 advertises `>=22.5.0`, but its plain CLI and SDK import fail on Node 22.5.0 with
@@ -263,9 +263,9 @@ verifies the result.
 
 The [independent-adoption tracker](https://github.com/AyobamiH/agentproof/issues/14) remains open for genuine outside installation observations. No synthetic canary counts as an external adopter.
 
-## External provider integration (unreleased)
+## Optional production-provider clients
 
-The source SDK now includes the explicit `production-providers` subpath: a pinned
+The unpublished RC7 candidate includes the explicit `production-providers` subpath; it is absent from immutable public RC6: a pinned
 Vault Transit Ed25519 signer and a client for transaction-bound decisions from an
 external approval service. See [configuration and trust boundaries](docs/protocols/production-provider-adapters.md).
 These clients require separately provisioned services, credentials and trust pins.

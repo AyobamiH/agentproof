@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-29 — Preserve protected integration and native Windows acceptance
+
+- **Evidence:** PR #32 merged normally at `ee6e46e7270e0052bd0b061092b6bfb336c61665` after all four existing required statuses passed on exact head `4407d4f0114051651170eb180b8db63356d7ed6a`. A separate native Windows clean consumer passed 38 command observations, the public RC6 CLI/SDK lifecycle, identical-receipt retry, restart reconciliation, independent verification and compensation.
+- **Decision:** Mark the engine/SQLite source correction integrated, keep public RC6 immutable, and qualify Windows support by its actual Node 24.9.0/Git 2.51.0 environment. Preserve the earlier partial Windows observation; publish a native PowerShell route to the already tested public SDK example. Do not turn these internal runs into independent adoption.
+- **Operational boundary:** Historical 17/17 hosted evidence and fresh trusted historical receipts remain valid for their original scope. Current-source hosted revalidation is separately blocked by the freshly observed GitHub account billing lock. Keep the existing provider source pins until a genuine protected canary can run.
+- **Recovery boundary:** The accepted deterministic Cloudflare recovery is active on the original release/run/fence and budget. Provider quota failure remains pending evidence, not a reason to publish again or manufacture a terminal decision. The owner approved an optional scoped read-only credential path if needed; any such configuration still needs an independently established actual grant, separate verifier credential and protected review.
+- **Consequences:** Preserve six distinct acceptance decisions. Prepare the corrected successor and normal signed CI compatibility change without modifying installed policy ad hoc, bypassing host capacity guards or authorising npm publication. See the [acceptance update](evidence/production-acceptance-update-20261229.md).
+
 ## 2026-12-29 — Correct observed consumer defects without rewriting RC6
 
 - **Context:** Fresh clean consumers retrieved the immutable RC6 tarball and completed the CLI and SDK journeys. Plain Node 22.5.0 could not import `node:sqlite`; the complete SDK lifecycle passed on Node 22.13.0 and 24.22.2. Concurrent consumers exposed a separate SQLite initialisation failure before the existing busy timeout was configured. The public release identity and its signed historical evidence remain valid records.

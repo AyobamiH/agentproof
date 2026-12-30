@@ -89,3 +89,43 @@ grant digest is refused by an unconfigured receipt signer. Provider tests carry 
 way through separate receipt issuance and independently verify that receipt.
 The signed reservation itself binds this recovery-required fence policy, so DoneState cannot
 accept an ungated reservation. Never reset a target fence or replace an attempted seed.
+
+### Optional recovery-only GitHub reads
+
+The original canary may exhaust anonymous GitHub quota. Only the private observation and receipt paths may use a dedicated fine-grained Worker secret named `RECOVERY_GITHUB_READ_TOKEN` and a UTC `RECOVERY_GITHUB_READ_UNTIL` within 24 hours. Both absent preserves anonymous reads. Partial configuration, expiry or enabled execution refuses authenticated reads. The public repository, tag and release ID are fixed. Requests use GET without redirects or caching. Failure never triggers an anonymous fallback.
+
+Provisioning must independently verify only the selected public canary and read-only Contents and Metadata permissions. Token syntax cannot establish the granted permissions. Do not use CLI, publisher, Actions or signing credentials. Do not pass the token to DoneState or OpsTruth. Remove the temporary bindings at closure. This source change carries no credential and does not establish live recovery.
+
+The cutoff is an application use limit, not proof of GitHub's actual token
+expiry. Verify that expiry separately and never set the cutoff beyond it.
+
+### Definite refusal before receipt signing
+
+Only the private signing operation may return
+`agentproof.release-signing-not-started.v1` in its `signingEffect` field. This
+bounded refusal binds the exact request, completion and observation digests.
+It accompanies status 503 and `signed: false` only for the concrete
+`recovery_read_credentials_unavailable` or `public_readback_unavailable`
+refusals raised inside the GET-only pre-signing boundary. Credential validation,
+explicit authentication rejection, or a completed non-200 metadata response
+proves that this invocation began no receipt signing or persistence. A typed
+HTTP refusal retains only the existing bounded numeric retry diagnostics. It is an authoritative response from the
+configured private service binding, not a receipt or independently verified
+outcome. Observation operations do not issue this signing assertion.
+
+DoneState may settle that precise signing attempt as
+`REJECTED_BEFORE_SIGNING`, retaining its prior intent and refusal in the
+existing audit chain. A later attempt uses the same execution evidence,
+authority and retained retry budget/deadline. A failed or timed-out RPC, a lost
+acknowledgement, untyped/generic failure or an absent receipt does not prove no
+signing occurred and cannot permit another signing attempt. Those cases retain
+normal receipt reconciliation. A typed quota refusal with a valid exact-input
+proof instead honours the provider's minimum wait, then resumes under the same
+retained budget; if the minimum lies beyond the deadline, it stops without
+another call. Malformed or unbound diagnostics cannot release a signing intent. An already retained
+receipt is returned unchanged, even if read credentials subsequently expire.
+
+This private response requires the matching reviewed DoneState consumer.
+Older consumers remain conservative. Neither deployment order permits another
+publication or replacement release, and no live credential is supplied by this
+source change.
