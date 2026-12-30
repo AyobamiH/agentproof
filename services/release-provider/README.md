@@ -129,3 +129,13 @@ This private response requires the matching reviewed DoneState consumer.
 Older consumers remain conservative. Neither deployment order permits another
 publication or replacement release, and no live credential is supplied by this
 source change.
+
+### Private GitHub App metadata reader
+
+Bind RECOVERY_APP_READER only to the independently deployed agentproof-canary-reader
+service for historical recovery. Never combine it with the temporary token or
+cutoff. Existing unbound deployments retain their previous behaviour. A bound
+failure cannot fall back to public API calls. Ordinary traffic and public asset
+downloads stay unchanged. The reader holds its own App key, outside this Worker.
+Verify the selected repository, installation, role and deployment version before
+activation. Remove the binding at closure and revoke the installation if retired.
